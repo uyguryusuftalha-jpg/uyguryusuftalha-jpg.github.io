@@ -143,6 +143,10 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 @keyframes glint{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,5vw,80px);align-items:center}
 .hero h1{font-size:clamp(46px,6.6vw,100px);line-height:.98;letter-spacing:-.015em;font-variation-settings:"wdth" 96}
+/* en uzun kelime "Hayalindeki" yazı boyunun ~6 katı genişliğinde: boyut, metin sütununun
+   genişliğine göre sınırlanır ki kelime hiçbir ekranda kesilmesin (sütunun ~%93'ü) */
+.hero .wrap>:first-child{container-type:inline-size}
+@supports (font-size:1cqi){.hero h1{font-size:min(clamp(46px,6.6vw,100px),15.5cqi)}}
 .hero h1 .ln{display:block;overflow:hidden;padding-block:.04em .1em;margin-bottom:-.06em}
 .hero h1 .ln>span{display:inline-block}
 .js .hero h1 .ln>span{
