@@ -19,7 +19,8 @@
   SPECİO 3D
   Fikir:   site bir 3D yazıcının tablası. Logo açılışta katman katman basılır,
            başlıklar ve ürün ikonları da aynı "baskı" hareketiyle ortaya çıkar.
-  Renk:    alüminyum + grafit. Yeşil yalnızca WhatsApp düğmelerinde.
+  Renk:    alüminyum + grafit. Tek vurgu: petrol mavisi (açık zeminde koyu, koyu zeminde açık ton).
+           Yeşil yalnızca WhatsApp düğmelerinde.
   Yazı:    Anybody (genişliği değişen başlık yazısı) + Atkinson Hyperlegible Next (okuma).
   Erişim:  19px gövde, en az 56px düğmeler, hareket azaltma tercihi tamamen saygı görür,
            düğmeler açılışta hemen kullanılabilir; animasyon hiçbir zaman beklemeye zorlamaz.
@@ -36,6 +37,8 @@
   --deep:#202328;
   --on-dark:#e9ebee;
   --on-dark-mute:#b3b8bf;
+  --petrol:#1f5a66;
+  --petrol-hi:#5fa8b3;
   --wa:#16834a;
   --wa-hover:#116b3c;
   --ease:cubic-bezier(.2,.9,.25,1);
@@ -80,8 +83,8 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .btn:hover::after{transform:translateX(120%)}
 .btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px -12px rgba(22,131,74,.8)}
 .btn-wa:hover{background:var(--wa-hover)}
-.btn-ghost{border-color:var(--graphite);color:var(--graphite);background:transparent}
-.btn-ghost:hover{background:var(--graphite);color:var(--alu-hi)}
+.btn-ghost{border-color:var(--petrol);color:var(--petrol);background:transparent}
+.btn-ghost:hover{background:var(--petrol);border-color:var(--petrol);color:var(--alu-hi);box-shadow:0 10px 24px -14px rgba(31,90,102,.8)}
 
 /* ---------- üst menü ---------- */
 .top{
@@ -94,12 +97,12 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .brand img{height:46px;width:auto}
 .menu{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0}
 .menu a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:18px;font-weight:500;color:var(--graphite);transition:background-color .25s}
-.menu a:hover{background:var(--alu-lo)}
-.menu a[aria-current="true"]{background:var(--graphite);color:var(--alu-hi)}
+.menu a:hover{background:var(--alu-lo);box-shadow:inset 0 -2px 0 var(--petrol)}
+.menu a[aria-current="true"]{background:var(--graphite);color:var(--alu-hi);box-shadow:inset 0 -3px 0 var(--petrol-hi)}
 .top .btn{min-height:50px;padding:0 20px;font-size:18px}
 .menu-toggle{display:none}
 /* baskı ilerleme çizgisi: menünün alt kenarında ilerleyen filament */
-.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--steel),var(--alu-hi) 60%,var(--pewter))}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--petrol)}
 @media (max-width:980px){
   .menu{display:none}
   .menu-toggle{
@@ -150,12 +153,17 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
   100%{transform:none;font-variation-settings:"wdth" 96}
 }
 .slogan{margin-top:28px;font:700 clamp(23px,2.3vw,30px)/1.25 var(--display);font-variation-settings:"wdth" 118;color:var(--graphite);display:flex;align-items:center;gap:16px}
-.slogan::before{content:"";flex:none;width:44px;height:3px;background:var(--graphite);border-radius:2px}
+.slogan::before{content:"";flex:none;width:44px;height:3px;background:var(--petrol);border-radius:2px}
+/* başlıktaki vurgu kelimesi */
+.hero h1 .ln:nth-child(3)>span{color:var(--petrol)}
+.hl{font-style:normal;color:var(--petrol)}
+.dark .hl{color:var(--petrol-hi)}
 .hero .lead{margin-top:18px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 .js .hero .fade{opacity:0;animation:appear .8s var(--ease) var(--d,0s) forwards}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.scroll-hint{display:inline-flex;align-items:center;gap:12px;margin-top:44px;font-size:17px;color:var(--steel);text-decoration:none}
+.scroll-hint{display:inline-flex;align-items:center;gap:12px;margin-top:44px;font-size:17px;color:var(--steel);text-decoration:none;transition:color .25s}
+.scroll-hint:hover{color:var(--petrol)}
 .scroll-hint .mouse{width:24px;height:38px;border:2px solid currentColor;border-radius:12px;position:relative}
 .scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:currentColor;animation:wheel 1.8s ease-in-out infinite}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
@@ -184,8 +192,8 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 }
 .lcd output{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
 .lcd output::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pewter);box-shadow:0 0 0 0 rgba(233,235,238,.6)}
-.lcd.busy output::before{background:#e9ebee;animation:led 1s ease-out infinite}
-@keyframes led{to{box-shadow:0 0 0 8px rgba(233,235,238,0)}}
+.lcd.busy output::before{background:var(--petrol-hi);box-shadow:0 0 0 0 rgba(95,168,179,.6);animation:led 1s ease-out infinite}
+@keyframes led{to{box-shadow:0 0 0 8px rgba(95,168,179,0)}}
 .lcd button{
   font:700 16px/1 var(--text);color:var(--graphite);background:var(--alu-hi);border:0;border-radius:9px;
   min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .2s
@@ -219,7 +227,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 /* portal: ray + nozul */
 .gantry{position:absolute;left:-10%;right:-10%;top:var(--cut,100%);height:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .5s ease}
 .printing .gantry{opacity:1;transition:none}
-.gantry .rail{position:absolute;left:0;right:0;top:-2px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--steel) 12%,#d7dbe0 50%,var(--steel) 88%,transparent);box-shadow:0 0 12px rgba(255,255,255,.9)}
+.gantry .rail{position:absolute;left:0;right:0;top:-2px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--steel) 12%,#d7dbe0 50%,var(--steel) 88%,transparent);box-shadow:0 0 12px rgba(95,168,179,.55)}
 .gantry .head{position:absolute;left:8%;bottom:-2px;width:34px;height:44px;margin-left:-17px}
 .printing .gantry .head{animation:sweep calc(var(--dur) / var(--n)) linear infinite alternate}
 @keyframes sweep{from{left:8%}to{left:92%}}
@@ -230,7 +238,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .strip .track{display:flex;width:max-content;animation:marquee 60s linear infinite}
 .strip:hover .track{animation-play-state:paused}
 .strip span{display:inline-flex;align-items:center;gap:30px;padding:22px 30px 22px 0;font:700 clamp(19px,2vw,24px)/1 var(--display);font-variation-settings:"wdth" 120;white-space:nowrap}
-.strip span::after{content:"";width:12px;height:13px;background:var(--pewter);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.strip span::after{content:"";width:12px;height:13px;background:var(--petrol-hi);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---------- bölüm ortak ---------- */
@@ -282,7 +290,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .steps{position:relative;list-style:none;margin:0;padding:0 0 0 clamp(64px,7vw,96px)}
 /* Z ekseni: kaydırdıkça taşıyıcı aşağı iner, geçtiği adım yanar */
 .zrail{position:absolute;left:18px;top:8px;bottom:8px;width:4px;border-radius:2px;background:#4a4f57}
-.zfill{position:absolute;left:0;right:0;top:0;height:calc(var(--z,0) * 100%);border-radius:2px;background:linear-gradient(var(--pewter),var(--on-dark))}
+.zfill{position:absolute;left:0;right:0;top:0;height:calc(var(--z,0) * 100%);border-radius:2px;background:var(--petrol-hi)}
 .carriage{position:absolute;left:50%;top:calc(var(--z,0) * 100%);width:38px;height:24px;margin:-12px 0 0 -19px;border-radius:7px;background:linear-gradient(#f2f3f5,#a3a9b0);box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .carriage::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top:8px solid #a3a9b0;border-bottom:0}
 .step{position:relative;padding:8px 0 44px}
@@ -291,7 +299,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
   display:block;font:850 clamp(54px,6vw,80px)/.9 var(--display);margin-bottom:14px;color:#5a6068;
   font-variation-settings:"wdth" 60;transition:color .6s var(--ease),font-variation-settings .9s var(--ease);
 }
-.step.on .no{color:var(--on-dark);font-variation-settings:"wdth" 140}
+.step.on .no{color:var(--petrol-hi);font-variation-settings:"wdth" 140}
 .step h3{font-size:clamp(24px,2.4vw,30px);font-variation-settings:"wdth" 108}
 .step p{margin-top:10px;color:var(--on-dark-mute);max-width:42ch}
 .step h3,.step p{transition:opacity .6s var(--ease)}
@@ -343,7 +351,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .pm{flex:none;position:relative;width:40px;height:40px;border-radius:50%;background:var(--alu-hi);border:1px solid var(--pewter);transition:background-color .3s,transform .5s var(--ease)}
 .pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2.5px;margin:-1.25px 0 0 -8px;background:var(--graphite);border-radius:2px;transition:transform .45s var(--ease)}
 .pm::after{transform:rotate(90deg)}
-.qa.open .pm{background:var(--graphite);transform:rotate(180deg)}
+.qa.open .pm{background:var(--petrol);border-color:var(--petrol);transform:rotate(180deg)}
 .qa.open .pm::before,.qa.open .pm::after{background:var(--alu-hi)}
 .qa.open .pm::after{transform:rotate(0)}
 .qa .ans{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--ease),visibility 0s .5s}
@@ -360,7 +368,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .contact .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;list-style:none;padding:0}
 .social a{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px;border-radius:14px;border:2px solid #555b63;text-decoration:none;font-weight:500;font-size:18px;color:var(--on-dark);transition:border-color .25s,background-color .25s,transform .4s var(--ease)}
-.social a:hover{border-color:var(--on-dark);background:var(--graphite-2);transform:translateY(-3px)}
+.social a:hover{border-color:var(--petrol-hi);background:var(--graphite-2);transform:translateY(-3px)}
 .social svg{width:22px;height:22px}
 .hexbg{position:absolute;right:-12vw;top:50%;width:min(70vw,780px);aspect-ratio:1;margin-top:calc(min(70vw,780px) / -2);pointer-events:none;opacity:.5;animation:turn 90s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
@@ -391,7 +399,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .gantry{display:none}
   .js .sign:not(.in){opacity:1;transform:none}
   .js .step:not(.on) h3,.js .step:not(.on) p{opacity:1}
-  .step .no{color:var(--on-dark)}
+  .step .no{color:var(--petrol-hi)}
   .hero::before,.hexbg{display:none}
 }
 </style>
@@ -538,7 +546,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="wrap process">
     <div class="intro">
       <div class="head">
-        <h2 class="layer" id="siparis-baslik">Aklındaki şeyi nasıl basarız?</h2>
+        <h2 class="layer" id="siparis-baslik">Aklındaki şeyi nasıl <em class="hl">basarız?</em></h2>
         <p class="lead">Listede yoksa sorun değil. Fikrini bir cümleyle, fotoğrafla ya da çizimle anlat.</p>
       </div>
       <a class="btn btn-wa" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. Özel bir fikrim var." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>Fikrimi anlatayım</a>
@@ -600,7 +608,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <section class="section dark contact" id="iletisim" aria-labelledby="iletisim-baslik">
   <svg class="hexbg" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#6b7178" stroke-width="1.2"><polygon points="380,200 290,44.1 110,44.1 20,200 110,355.9 290,355.9"/><polygon points="330,200 265,87.4 135,87.4 70,200 135,312.6 265,312.6" opacity=".7"/><polygon points="280,200 240,130.7 160,130.7 120,200 160,269.3 240,269.3" opacity=".45"/></g></svg>
   <div class="wrap">
-    <h2 class="layer" id="iletisim-baslik">Yazın, birlikte basalım.</h2>
+    <h2 class="layer" id="iletisim-baslik">Yazın, birlikte <em class="hl">basalım.</em></h2>
     <p class="phone">0552 698 50 07</p>
     <div class="cta">
       <a class="btn btn-wa" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>WhatsApp'tan yaz</a>
