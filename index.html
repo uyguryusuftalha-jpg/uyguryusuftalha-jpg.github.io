@@ -41,6 +41,10 @@
   --petrol-hi:#5fa8b3;
   --wa:#16834a;
   --wa-hover:#116b3c;
+  /* derinlik: üç yükseklik seviyesi, ışık yukarıdan gelir */
+  --e1:inset 0 1px 0 rgba(255,255,255,.9),0 2px 4px rgba(32,35,40,.07),0 10px 18px -10px rgba(32,35,40,.3);
+  --e2:inset 0 1px 0 #fff,0 3px 6px rgba(32,35,40,.07),0 18px 30px -16px rgba(32,35,40,.34),0 44px 64px -44px rgba(32,35,40,.45);
+  --e3:inset 0 1px 0 #fff,0 6px 12px rgba(32,35,40,.09),0 30px 46px -18px rgba(32,35,40,.42),0 70px 96px -52px rgba(32,35,40,.55);
   --ease:cubic-bezier(.2,.9,.25,1);
   --display:"Anybody","Arial Narrow",system-ui,sans-serif;
   --text:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -63,6 +67,57 @@ h2{font-size:clamp(36px,5vw,64px);font-variation-settings:"wdth" 112;letter-spac
 h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height:1.15}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
 .lead{font-size:20px;color:var(--steel);max-width:54ch}
+/* ---------- arka plan derinliği ----------
+   Gerçek bir 3D sahne: uzakta perspektifli baskı tablası (üzerinden nozul ışığı geçer),
+   önünde katman katman basılmış altıgen prizmalar. Bazı prizmalar arkada sürekli basılır.
+   Fare sahnenin kamerasını çevirir, kaydırma kamerayı yörüngede gezdirir ve her derinlik
+   kendi hızında akar. Sahne her zaman içeriğin arkasındadır. */
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;perspective:1000px;perspective-origin:50% 38%}
+main,footer{position:relative;z-index:1}
+.d-cam{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--cx,0deg)) rotateY(var(--cy,0deg));transition:transform 1.1s var(--ease)}
+.d-floor{
+  position:absolute;left:-80%;right:-80%;bottom:-16vh;height:120vh;transform-origin:50% 100%;
+  transform:rotateX(72deg);will-change:transform;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(90,96,104,.32) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(0deg,rgba(90,96,104,.32) 0 1px,transparent 1px 64px);
+  -webkit-mask-image:linear-gradient(to top,#000 0 24%,transparent 84%);mask-image:linear-gradient(to top,#000 0 24%,transparent 84%);
+}
+/* nozul ışığı: tablanın üzerinden uzaktan yakına süpürür */
+.d-scan{position:absolute;inset:0;animation:scan 7s cubic-bezier(.45,0,.55,1) infinite}
+.d-scan::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--petrol-hi);box-shadow:0 0 26px 6px rgba(95,168,179,.5)}
+@keyframes scan{0%{transform:translateY(18%);opacity:0}14%,86%{opacity:.75}100%{transform:translateY(100%);opacity:0}}
+.d-obj{position:absolute;top:0;width:var(--s);height:var(--s);transform-style:preserve-3d;will-change:transform}
+.d-obj>svg{width:100%;height:100%;display:block;overflow:visible}
+.d-far>svg{color:var(--pewter);opacity:.55;filter:blur(2px)}
+.d-mid>svg{color:#8d939a;opacity:.45}
+.d-near>svg{color:var(--steel);opacity:.34;filter:blur(2.5px)}
+/* basılı altıgen prizma: üst üste binen katmanlar, kendi ekseninde döner */
+.prism{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tilt,58deg)) rotateZ(20deg);animation:spin var(--spd,40s) linear infinite}
+.prism.rev{animation-direction:reverse}
+.prism i{
+  position:absolute;inset:0;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+  background:hsl(214 7% calc(58% + var(--i) * 3%) / var(--a,.5));
+  transform:translateZ(calc(var(--i) * var(--gap,7px)));
+}
+.prism i:last-child{background:hsl(214 10% 94% / calc(var(--a,.5) + .25))}
+.prism.accent i:last-child{background:rgba(95,168,179,.6)}
+@keyframes spin{from{transform:rotateX(var(--tilt,58deg)) rotateZ(0deg)}to{transform:rotateX(var(--tilt,58deg)) rotateZ(360deg)}}
+/* "build" prizmaları arkada basılır: katmanlar tek tek iner, durur, sonra silinir */
+.prism.build i{animation:layer 9s var(--ease) infinite both;animation-delay:calc(var(--i) * .24s)}
+@keyframes layer{
+  0%{opacity:0;transform:translateZ(calc(var(--i) * var(--gap,7px) + 70px))}
+  12%,78%{opacity:1;transform:translateZ(calc(var(--i) * var(--gap,7px)))}
+  92%,100%{opacity:0;transform:translateZ(calc(var(--i) * var(--gap,7px)))}
+}
+/* açık bölümlerde yazının çevresinde ince alüminyum hale: arkadan geçen şekillerden ayrışır */
+.hero h1,.hero .slogan,.hero .lead,.scroll-hint,.section:not(.dark) .head,.biz .lead,.note{
+  text-shadow:0 0 2px rgba(227,229,232,.95),0 0 14px rgba(227,229,232,.9),0 0 30px rgba(227,229,232,.7);
+}
+@media (max-width:700px){
+  .depth .desk{display:none}
+  .d-far>svg,.d-near>svg{filter:blur(1px)}
+}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--graphite);color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}
 .skip:focus{top:12px}
 :focus-visible{outline:3px solid #2f6fe0;outline-offset:3px;border-radius:6px}
@@ -163,6 +218,16 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .slogan::before{content:"";flex:none;width:44px;height:3px;background:var(--petrol);border-radius:2px}
 /* başlıktaki vurgu kelimesi */
 .hero h1 .ln:nth-child(3)>span{color:var(--petrol)}
+/* "basıyoruz." üzerinden bir kez petrol-çelik ışığı geçer: açılışta ve fareyle başlığa gelince.
+   Sürekli dönmez; parlak bant (#3d8794) bile bu boyutta 3:1'in üstünde kalır. */
+.js .hero h1 .ln>span.shine{
+  transform:none;font-variation-settings:"wdth" 96;
+  color:transparent;-webkit-background-clip:text;background-clip:text;text-shadow:none;
+  background-image:linear-gradient(100deg,var(--petrol) 0 38%,#3d8794 48%,#2d6f7b 52%,var(--petrol) 62% 100%);
+  background-size:260% 100%;
+  animation:textsheen 1.5s var(--ease) both;
+}
+@keyframes textsheen{from{background-position:100% 0}to{background-position:0 0}}
 .hl{font-style:normal;color:var(--petrol)}
 .dark .hl{color:var(--petrol-hi)}
 .hero .lead{margin-top:18px}
@@ -184,7 +249,9 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
     linear-gradient(155deg,#f7f8f9,#dfe2e6 55%,#cfd3d8);
   border:1px solid #c3c8ce;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.06),0 50px 80px -40px rgba(32,35,40,.55),0 18px 30px -24px rgba(32,35,40,.5);
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--ease);
+  /* fareyle eğilir; aşağı kaydırdıkça derinliğe doğru geriye yatar (--hs) */
+  transform:translate3d(0,calc(var(--hs,0) * 90px),calc(var(--hs,0) * -240px)) rotateX(calc(var(--rx,0deg) + var(--hs,0) * 20deg)) rotateY(var(--ry,0deg));
+  transition:transform .7s var(--ease);
 }
 /* tabla ayar vidaları */
 .bed .knob{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdfdfd,#a9aeb5 70%,#7d838a);box-shadow:0 2px 3px rgba(0,0,0,.25)}
@@ -263,10 +330,17 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .product{
   display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,2.4vw,30px);align-items:stretch;
   padding:14px;border-radius:24px;background:var(--alu-hi);border:1px solid #c9cdd3;
-  box-shadow:inset 0 1px 0 #fff,0 24px 40px -34px rgba(32,35,40,.6);
-  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s;
+  box-shadow:var(--e2);
+  /* derinlikten öne gelir, fareyle 3D eğilir; görsel ve yazı farklı derinlikte durur */
+  transform:perspective(1100px) translate3d(0,var(--ty,0px),var(--tz,0px)) rotateX(calc(var(--rx,0deg) + var(--erx,0deg))) rotateY(var(--ry,0deg));
+  transform-style:preserve-3d;
+  transition:opacity .9s var(--ease),transform .8s var(--ease),box-shadow .5s var(--ease),border-color .4s;
 }
-.product:hover{border-color:var(--pewter);transform:translateY(-4px);box-shadow:inset 0 1px 0 #fff,0 34px 50px -34px rgba(32,35,40,.7)}
+.product:hover{border-color:var(--pewter);--ty:-6px;box-shadow:var(--e3)}
+.product .well,.product .info{transition:transform .7s var(--ease)}
+.product:hover .well{transform:translateZ(34px)}
+.product:hover .info{transform:translateZ(16px)}
+.js .product:not(.in){opacity:0;--ty:70px;--tz:-260px;--erx:20deg}
 .product .well{
   position:relative;border-radius:16px;display:grid;place-items:center;padding:26px 18px;min-height:220px;overflow:hidden;
   background:radial-gradient(circle,rgba(43,47,53,.15) 1.1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(160deg,#eceef1,#d5d9de);
@@ -299,7 +373,8 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .namer .hint{font-size:16px;color:var(--steel)}
 .namer .err{font-size:17px;font-weight:700;color:var(--graphite);padding-left:12px;border-left:3px solid var(--petrol)}
 .namer .err[hidden]{display:none}
-.namer .btn{margin-top:6px}
+.namer .btn{margin-top:6px;padding:12px 16px;line-height:1.2;text-align:center}
+.product .btn-ask{padding-block:10px;line-height:1.2;text-align:center}
 /* isim değişince etiket yazısı bir kez "basılır" */
 .keytext{transform-box:fill-box;transform-origin:center}
 .keytext.stamp{animation:stamp .4s var(--ease)}
@@ -313,7 +388,19 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 }
 
 /* ---------- özel sipariş ---------- */
-.dark{background:var(--graphite);color:var(--on-dark)}
+.dark{
+  background:var(--graphite);color:var(--on-dark);position:relative;overflow:clip;
+  box-shadow:inset 0 34px 44px -34px rgba(0,0,0,.6),inset 0 -34px 44px -34px rgba(0,0,0,.6);
+}
+.dark::before{
+  content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:72%;pointer-events:none;
+  transform-origin:50% 100%;transform:perspective(820px) rotateX(56deg);
+  background-image:
+    repeating-linear-gradient(90deg,rgba(95,168,179,.22) 0 1px,transparent 1px 56px),
+    repeating-linear-gradient(0deg,rgba(95,168,179,.22) 0 1px,transparent 1px 56px);
+  -webkit-mask-image:linear-gradient(to top,#000 14%,transparent 92%);mask-image:linear-gradient(to top,#000 14%,transparent 92%);
+}
+.dark>.wrap{position:relative;z-index:1}
 .dark .lead{color:var(--on-dark-mute)}
 .process{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,100px);align-items:start}
 .process .intro{position:sticky;top:120px}
@@ -361,7 +448,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
   position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:22px;align-items:center;
   padding:26px 34px 26px 26px;border-radius:14px;
   background:linear-gradient(160deg,#f6f7f8,#d9dde1);border:1px solid #c3c8ce;
-  box-shadow:inset 0 1px 0 #fff,0 18px 30px -26px rgba(32,35,40,.7);
+  box-shadow:var(--e2);
 }
 .sign svg.ic{width:84px;height:84px}
 .sign p{color:var(--steel);margin-top:6px;font-size:18px}
@@ -370,7 +457,8 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .screw::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#666c73;border-radius:1px}
 .screw.s1{left:10px;top:10px}.screw.s2{right:10px;top:10px}.screw.s3{left:10px;bottom:10px}.screw.s4{right:10px;bottom:10px}
 .js .sign:not(.in){opacity:0;transform:translateY(28px) rotate(-1.2deg)}
-.sign.in{animation:mount .9s var(--ease) calc(var(--i,0) * 140ms) both}
+.sign.in{animation:mount .9s var(--ease) calc(var(--i,0) * 140ms) backwards}
+.sign{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}
 .sign.in .screw{animation:screw 1s var(--ease) calc(var(--i,0) * 140ms + .35s) both}
 @keyframes mount{from{opacity:0;transform:translateY(28px) rotate(-1.2deg)}to{opacity:1;transform:none}}
 @keyframes screw{from{transform:rotate(-540deg) scale(1.4)}to{transform:none}}
@@ -380,7 +468,7 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 @media (max-width:480px){.sign{grid-template-columns:minmax(0,1fr);gap:14px}.sign svg.ic{width:68px;height:68px}}
 
 /* ---------- SSS ---------- */
-.faq-sec{background:var(--alu-lo)}
+.faq-sec{background:rgba(205,209,214,.86)}
 .faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(40px,6vw,100px)}
 .faq .lead{margin-top:20px}
 .faq .head{margin-bottom:0;align-content:start}
@@ -415,6 +503,15 @@ h3{font-size:24px;font-variation-settings:"wdth" 100;font-weight:750;line-height
 .social{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;list-style:none;padding:0}
 .social a{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px;border-radius:14px;border:2px solid #555b63;text-decoration:none;font-weight:500;font-size:18px;color:var(--on-dark);transition:border-color .25s,background-color .25s,transform .4s var(--ease)}
 .social a:hover{border-color:var(--petrol-hi);background:var(--graphite-2);transform:translateY(-3px)}
+/* isim her zaman görünür; üzerine gelince petrol dolgu yayılır, altında yumuşak bir ışıma belirir */
+.social a{position:relative;isolation:isolate}
+.social a::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:inherit;background:var(--petrol);opacity:0;transform:scaleX(.6);transition:opacity .35s,transform .5s var(--ease)}
+.social a::after{content:"";position:absolute;left:12%;right:12%;top:14px;bottom:-8px;z-index:-2;border-radius:inherit;background:var(--petrol-hi);filter:blur(14px);opacity:0;transition:opacity .5s var(--ease)}
+.social a:hover::before,.social a:focus-visible::before{opacity:1;transform:none}
+.social a:hover::after,.social a:focus-visible::after{opacity:.4}
+.social a:active{transform:translateY(-1px) scale(.98);transition-duration:.12s}
+.social a svg{transition:transform .5s var(--ease)}
+.social a:hover svg,.social a:focus-visible svg{transform:scale(1.12) rotate(-6deg)}
 .social svg{width:22px;height:22px}
 .hexbg{position:absolute;right:-12vw;top:50%;width:min(70vw,780px);aspect-ratio:1;margin-top:calc(min(70vw,780px) / -2);pointer-events:none;opacity:.5;animation:turn 90s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
@@ -444,9 +541,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .js .printable:not(.done) .obj,.js .layer:not(.done){clip-path:none}
   .gantry{display:none}
   .js .sign:not(.in){opacity:1;transform:none}
+  .js .product:not(.in){opacity:1;--ty:0px;--tz:0px;--erx:0deg}
   .js .step:not(.on) h3,.js .step:not(.on) p{opacity:1}
   .step .no{color:var(--petrol-hi)}
   .hero::before,.hexbg{display:none}
+  .d-obj,.d-floor{will-change:auto}
 }
 </style>
 </head>
@@ -460,9 +559,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <linearGradient id="noz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d838a"/><stop offset=".45" stop-color="#f2f3f5"/><stop offset="1" stop-color="#6b7178"/></linearGradient>
     <symbol id="wa-i" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.7.7-1 1.6-.9 2.5.2 1 .6 2 1.3 2.8 1.2 1.7 2.7 3 4.6 3.7 1.4.5 2.4.6 3.2.4.6-.1 1.4-.6 1.7-1.2.2-.4.2-.9.1-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
     <!-- nozul: ısıtıcı blok + uç -->
+    <!-- arka plan sahnesi: altıgen (logodan), dolu metal altıgen, katman katman basılmış plaka -->
+    <symbol id="d-hex" viewBox="0 0 100 100"><g fill="none" stroke="currentColor"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" stroke-width="2.2"/><polygon points="50,19 77,34.5 77,65.5 50,81 23,65.5 23,34.5" stroke-width="1.3" opacity=".6"/></g></symbol>
+    <symbol id="d-hexs" viewBox="0 0 100 100"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#met)" opacity=".3"/><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="d-layers" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M50 18 88 37 50 56 12 37Z"/><path d="M12 45 50 64 88 45" opacity=".85"/><path d="M12 53 50 72 88 53" opacity=".65"/><path d="M12 61 50 80 88 61" opacity=".45"/><path d="M12 37v24M88 37v24M50 56v24" opacity=".5"/></g></symbol>
     <symbol id="nozzle" viewBox="0 0 34 44"><rect x="9" y="0" width="16" height="10" rx="2" fill="#5a6068"/><rect x="2" y="9" width="30" height="18" rx="3" fill="url(#noz)" stroke="#5a6068" stroke-width="1"/><path d="M11 27h12l-4 13h-4Z" fill="#8a9097"/><circle cx="17" cy="42" r="2.4" fill="#fff" opacity=".95"/></symbol>
   </defs>
 </svg>
+
+<div class="depth" id="depth" aria-hidden="true">
+  <div class="d-cam" id="d-cam">
+    <div class="d-floor"><span class="d-scan"></span></div>
+    <div class="d-obj d-far" data-f="0.12" data-y="0.08" data-z="-520" data-r="12" style="--s:130px;left:6%"><svg><use href="#d-hex"/></svg></div>
+    <div class="d-obj d-far" data-f="0.14" data-y="0.3" data-z="-680" data-r="0" style="--s:170px;left:74%"><div class="prism " style="--tilt:62deg;--spd:52s;--a:.42"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></div></div>
+    <div class="d-obj d-far desk" data-f="0.1" data-y="0.58" data-z="-540" data-r="30" style="--s:110px;left:42%"><svg><use href="#d-layers"/></svg></div>
+    <div class="d-obj d-far desk" data-f="0.13" data-y="0.82" data-z="-620" data-r="-8" style="--s:140px;left:88%"><svg><use href="#d-hex"/></svg></div>
+    <div class="d-obj d-mid" data-f="0.4" data-y="0.46" data-z="-180" data-r="0" style="--s:200px;left:-4%"><div class="prism build accent" style="--tilt:56deg;--spd:44s;--a:.5"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div></div>
+    <div class="d-obj d-mid" data-f="0.44" data-y="0.05" data-z="-120" data-r="20" style="--s:150px;left:62%"><svg><use href="#d-hexs"/></svg></div>
+    <div class="d-obj d-mid desk" data-f="0.36" data-y="0.72" data-z="-240" data-r="0" style="--s:180px;left:57%"><div class="prism rev" style="--tilt:50deg;--spd:60s;--a:.46"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div></div>
+    <div class="d-obj d-mid desk" data-f="0.42" data-y="0.95" data-z="-150" data-r="6" style="--s:160px;left:70%"><svg><use href="#d-layers"/></svg></div>
+    <div class="d-obj d-near" data-f="0.85" data-y="0.38" data-z="120" data-r="14" style="--s:300px;left:86%"><svg><use href="#d-hex"/></svg></div>
+    <div class="d-obj d-near desk" data-f="0.95" data-y="0.78" data-z="160" data-r="0" style="--s:290px;left:-8%"><div class="prism build" style="--tilt:64deg;--spd:70s;--a:.3;--gap:9px"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div></div>
+  </div>
+</div>
 
 <header class="top" id="top-bar">
   <div class="wrap">
@@ -748,6 +867,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     }, delay);
   };
   runHero(450);
+
+  /* vurgu kelimesi: başlık yükseldikten sonra bir kez parlar; fareyle başlığa gelince tekrar */
+  const shineWord = document.querySelector('.hero h1 .ln:nth-child(3)>span');
+  if (shineWord && !reduce) {
+    const shine = () => {
+      shineWord.classList.remove('shine');
+      void shineWord.offsetWidth;
+      shineWord.classList.add('shine');
+    };
+    shineWord.addEventListener('animationend', e => { if (e.animationName === 'textsheen') shineWord.classList.remove('shine'); });
+    setTimeout(shine, 1900);
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      document.getElementById('hero-title').addEventListener('pointerenter', () => {
+        if (!shineWord.classList.contains('shine')) shine();
+      });
+    }
+  }
   reprint.addEventListener('click', () => runHero(0));
 
   /* tabla imleçle hafifçe eğilir (yalnızca fareyle) */
@@ -771,9 +907,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   }
 
   /* ---------- görünür olunca: başlıklar, ürün ikonları, tabelalar ---------- */
-  const targets = document.querySelectorAll('.layer, .product .printable, .sign');
+  const targets = document.querySelectorAll('.layer, .product .printable, .sign, .product');
   const reveal = el => {
     if (el.classList.contains('sign')) { el.classList.add('in'); return; }
+    if (el.classList.contains('product')) {
+      const k = [...document.querySelectorAll('.product')].indexOf(el);
+      setTimeout(() => el.classList.add('in'), (k % 2) * 160);
+      return;
+    }
     if (el.classList.contains('layer')) {
       if (reduce) { el.classList.add('done'); return; }
       el.classList.add('printing');
@@ -803,6 +944,61 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   const steps = document.getElementById('steps');
   const stepEls = [...steps.querySelectorAll('.step')];
 
+  /* ---------- arka plan derinliği ---------- */
+  /* her nesne kendi derinliğinde (z) ve hızında akar; ekrandan çıkınca görünmeden sarar.
+     z'ye göre perspektif küçültmesi hesaba katılır ki sarma hiç görünmesin */
+  const depth = document.getElementById('depth');
+  const dCam = document.getElementById('d-cam');
+  const dObjs = depth ? [...depth.querySelectorAll('.d-obj')] : [];
+  const dFloor = depth && depth.querySelector('.d-floor');
+  const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const PERSP = 1000;
+  let mx = 0, my = 0, lastY = 0;
+  const measureDepth = () => dObjs.forEach(o => { o._s = o.offsetHeight; });
+  const renderDepth = y => {
+    lastY = y;
+    const H = innerHeight, oy = H * .38, sy = reduce ? 0 : y;
+    dObjs.forEach(o => {
+      if (!o._s) return; /* telefonda gizli olanlar */
+      const f = +o.dataset.f, z = +o.dataset.z || 0, k = PERSP / (PERSP - z);
+      const m = o._s * 1.3;
+      const top = oy + (-m * k - oy) / k, bottom = oy + (H + m * k - oy) / k, span = bottom - top;
+      const py = top + ((+o.dataset.y * span - sy * f) % span + span) % span - o._s / 2;
+      const r = +o.dataset.r + sy * f * .04;
+      o.style.transform = 'translate3d(0,' + py.toFixed(1) + 'px,' + z + 'px) rotate(' + r.toFixed(1) + 'deg)';
+    });
+    if (dFloor) dFloor.style.transform = 'rotateX(72deg) translate3d(' + (mx * -40).toFixed(1) + 'px,' + ((sy * .5) % 64).toFixed(1) + 'px,0)';
+    if (dCam && !reduce) {
+      const orbit = Math.sin(sy / 900) * 5;
+      dCam.style.setProperty('--cx', (my * -7 + Math.cos(sy / 1300) * 2).toFixed(2) + 'deg');
+      dCam.style.setProperty('--cy', (mx * 10 + orbit).toFixed(2) + 'deg');
+    }
+  };
+  measureDepth();
+  if (!reduce && finePointer) {
+    let pending = false;
+    addEventListener('pointermove', e => {
+      mx = e.clientX / innerWidth - .5;
+      my = e.clientY / innerHeight - .5;
+      if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; renderDepth(lastY); }); }
+    }, {passive: true});
+
+    /* kartlar fareyle 3D eğilir */
+    document.querySelectorAll('.product, .sign').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.setProperty('--rx', (y * -7).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+  addEventListener('resize', () => { measureDepth(); renderDepth(lastY); });
+
   /* ---------- kaydırma: ilerleme, menü gölgesi, aktif bölüm, sabit düğme ---------- */
   const bar = document.getElementById('progress');
   const top = document.getElementById('top-bar');
@@ -815,6 +1011,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     const d = root, y = d.scrollTop || document.body.scrollTop;
     const max = Math.max(1, d.scrollHeight - d.clientHeight);
     bar.style.setProperty('--p', (y / max).toFixed(4));
+    renderDepth(y);
+    if (!reduce) bed.style.setProperty('--hs', Math.min(1, y / innerHeight).toFixed(3));
     top.classList.toggle('scrolled', y > 8);
     fl.classList.toggle('show', y > innerHeight * .6);
 
