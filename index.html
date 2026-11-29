@@ -673,6 +673,70 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
   .hero::before,.hexbg{display:none}
   .d-obj,.d-floor{will-change:auto}
 }
+/* ---------- katalog ---------- */
+.cat-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.chip{font:700 17px/1 var(--text);min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--alu-lo);background:var(--alu-hi);color:var(--graphite);cursor:pointer;box-shadow:var(--e1);transition:background .3s,border-color .3s,color .3s,transform .3s var(--ease)}
+.chip:hover{border-color:var(--petrol);transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--graphite);border-color:var(--graphite);color:var(--alu-hi)}
+.chip .cnt{font-weight:500;opacity:.7;margin-left:4px}
+.chip:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+.catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+@media (max-width:1060px){.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--alu-hi);border:1px solid rgba(255,255,255,.7);border-radius:18px;box-shadow:var(--e2);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .5s var(--ease),box-shadow .5s var(--ease);animation:pin .6s var(--ease) both;animation-delay:calc(var(--i,0) * 35ms)}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--e3)}
+.pcard:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+.pcard .ph{aspect-ratio:1;background:#dfe2e5;overflow:hidden}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pcard:hover .ph img{transform:scale(1.05)}
+.pcard .bd{display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;flex:1}
+.pcard h3{font-size:clamp(17px,1.5vw,20px)}
+.pcard .pr{margin-top:auto;font-size:15px;color:var(--steel)}
+.pcard .pr b{font:850 22px/1 var(--display);color:var(--graphite);font-variation-settings:"wdth" 115}
+.pcard .tag{position:absolute;top:10px;left:10px;font:700 13px/1 var(--text);padding:7px 10px;border-radius:999px;background:rgba(43,47,53,.86);color:var(--alu-hi)}
+.pcard .dots{display:flex;gap:4px;margin-top:2px}
+.pcard .dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.catalog .pcard[hidden]{display:none}
+/* ürün penceresi */
+.pd{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:var(--alu-hi);color:var(--graphite);box-shadow:0 40px 120px -30px rgba(0,0,0,.6);overflow:auto}
+.pd::backdrop{background:rgba(24,27,31,.62);backdrop-filter:blur(4px)}
+.pd[open]{animation:pdin .45s var(--ease)}
+@keyframes pdin{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.pd-close-f{position:sticky;top:0;height:0;z-index:2;display:flex;justify-content:flex-end}
+.pd-x{margin:10px;width:48px;height:48px;border-radius:50%;border:0;background:var(--graphite);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:22px}
+@media (max-width:760px){.pd-grid{grid-template-columns:1fr;padding:14px;gap:16px}}
+.pd-media img{width:100%;border-radius:16px;background:#dfe2e5}
+.pd-thumbs{display:flex;gap:10px;margin-top:10px}
+.pd-thumbs button{width:72px;height:72px;padding:0;border-radius:12px;border:2px solid transparent;overflow:hidden;cursor:pointer;background:none}
+.pd-thumbs button[aria-pressed="true"]{border-color:var(--petrol)}
+.pd-thumbs img{width:100%;height:100%;object-fit:cover}
+.pd-info{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.pd-cat{font-size:15px;font-weight:700;color:var(--petrol);text-transform:uppercase;letter-spacing:.06em}
+.pd-info h3{font-size:clamp(26px,3vw,34px)}
+.pd-info>p{color:var(--steel)}
+.pd-field{display:flex;flex-direction:column;gap:8px}
+.pd-field[hidden]{display:none}
+.pd-field .lbl{font-weight:700}
+.pd-field input[type=text],.pd-field input[type=number]{font:500 19px var(--text);min-height:52px;padding:0 14px;border-radius:12px;border:2px solid var(--alu-lo);background:#fff;color:var(--graphite);width:100%}
+.pd-field input:focus{outline:none;border-color:var(--petrol);box-shadow:0 0 0 4px rgba(31,90,102,.18)}
+.pd-field .hint{font-size:16px;color:var(--steel)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatches button{width:44px;height:44px;border-radius:50%;border:3px solid var(--alu-hi);box-shadow:0 0 0 2px var(--alu-lo);cursor:pointer}
+.swatches button[aria-checked="true"]{box-shadow:0 0 0 3px var(--petrol)}
+.size-row{display:flex;align-items:end;gap:10px}
+.size-row label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--steel)}
+.pd-price strong{font-size:clamp(34px,4vw,44px)}
+.pd .btn{width:100%}
+/* arka plandaki 3D ejderha: geniş ekranda sağ boşlukta tam, dar ekranda içeriğin arkasında soluk */
+.dragon3d{position:absolute;top:50%;right:max(1vw,calc((100vw - 1240px) / 2 - min(22vw,330px) - 10px));width:min(22vw,330px);height:88vh;transform:translateY(-50%) translateY(var(--dy,0px));opacity:calc(var(--do,1) * .42);transition:opacity .6s}
+.dragon-glow{position:absolute;top:50%;right:max(1vw,calc((100vw - 1240px) / 2 - min(22vw,330px) - 10px));width:min(22vw,330px);height:min(22vw,330px);transform:translateY(-50%) translateY(var(--dy,0px));border-radius:50%;background:radial-gradient(circle,rgba(95,168,179,.38),transparent 68%);opacity:calc(var(--do,1) * .5);filter:blur(12px)}
+@media (min-width:1700px){.dragon3d{opacity:var(--do,1)}.dragon-glow{opacity:calc(var(--do,1) * .9)}}
+@media (max-width:760px){.dragon3d{width:46vw;right:-8vw;opacity:calc(var(--do,1) * .3)}.dragon-glow{display:none}}
+.dragon3d.off,.dragon3d.off+.dragon-glow{display:none}
+.dragon-glow{z-index:0}.dragon3d{z-index:1}
+
 </style>
 </head>
 <body>
@@ -695,6 +759,8 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
 
 <div class="depth" id="depth" aria-hidden="true">
   <canvas class="d-dust" id="dust"></canvas>
+  <canvas class="dragon3d" id="dragon3d"></canvas>
+  <span class="dragon-glow"></span>
   <div class="d-cam" id="d-cam">
     <div class="d-floor"><span class="d-scan"></span></div>
     <div class="d-obj d-far" data-f="0.12" data-y="0.08" data-z="-520" data-r="12" style="--s:130px;left:6%"><svg><use href="#d-hex"/></svg></div>
@@ -768,82 +834,54 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
 <section class="section" id="urunler" aria-labelledby="urunler-baslik">
   <div class="wrap">
     <div class="head">
-      <h2 class="layer" id="urunler-baslik">Hazır ürünler</h2>
-      <p class="lead">Fiyatlar başlangıç tutarıdır. Boyut ve detaya göre kesin fiyatı siparişte net söyleriz.</p>
+      <h2 class="layer" id="urunler-baslik">Ürünler</h2>
+      <p class="lead">Bir ürüne dokun: rengini seç, üzerine ne yazılacağını söyle, siparişini WhatsApp'tan tek tuşla gönder. Tabelada ölçünü gir, fiyat anında çıksın.</p>
     </div>
-    <div class="products">
-      <article class="product">
-        <div class="well">
-          <div class="printable" style="--dur:1.6s;--n:18">
-            <div class="obj"><svg viewBox="0 0 120 100" role="img" aria-label="QR stand ikonu"><path d="M40 88 52 14h16l12 74Z" fill="url(#met2)"/><rect x="44" y="20" width="32" height="32" rx="3" fill="#eceef0"/><g fill="#34373c"><rect x="47" y="23" width="9" height="9"/><rect x="64" y="23" width="9" height="9"/><rect x="47" y="40" width="9" height="9"/><rect x="64" y="40" width="4" height="4"/><rect x="69" y="45" width="4" height="4"/><rect x="59" y="34" width="3" height="3"/></g><rect x="32" y="86" width="56" height="6" rx="3" fill="#4a4e54"/></svg></div>
-            <div class="gantry" aria-hidden="true"><span class="rail"></span><span class="head"><svg><use href="#nozzle"/></svg></span></div>
-          </div>
-        </div>
-        <div class="info">
-          <h3>QR stand</h3>
-          <p>Kafe, restoran ve dükkânlar için logolu QR menü ya da ödeme standı.</p>
-          <p class="price"><strong>220 TL</strong><span>'den başlayan</span></p>
-          <a class="btn btn-wa" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. QR stand hakkında bilgi almak istiyorum." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>Sipariş ver</a>
-          <a class="btn btn-ask" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. QR stand hakkında bir sorum var." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>WhatsApp'tan sor</a>
-        </div>
-      </article>
-
-      <article class="product kc">
-        <div class="well studio">
-          <div class="printable" style="--dur:1.6s;--n:18">
-            <div class="obj"><svg viewBox="0 0 120 100" role="img" aria-label="Anahtarlık ikonu"><circle cx="34" cy="28" r="13" fill="none" stroke="#5c6168" stroke-width="5"/><path d="M44 34 52 42" stroke="#5c6168" stroke-width="5"/><path d="M50 40h44a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H58L50 72Z" fill="url(#met)"/><text class="keytext" id="key-text" x="78" y="66" text-anchor="middle" font-family="Anybody,sans-serif" font-weight="800" font-size="16" fill="#eceef0">ADIN</text></svg></div>
-            <div class="gantry" aria-hidden="true"><span class="rail"></span><span class="head"><svg><use href="#nozzle"/></svg></span></div>
-          </div>
-          <div class="namer" id="namer" hidden>
-            <label for="key-name">Anahtarlıkta yazacak isim</label>
-            <input id="key-name" name="isim" type="text" maxlength="14" enterkeyhint="send" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Örn. Ayşe…" aria-describedby="key-hint">
-            <p class="hint" id="key-hint">En fazla 14 harf. Yazdıkça yukarıdaki anahtarlıkta görünür. <span class="count" id="key-count" aria-hidden="true">0/14</span></p>
-            <p class="err" id="key-err" role="alert" hidden>Önce anahtarlıkta yazacak ismi yaz.</p>
-            <a class="btn btn-wa" id="key-ask" href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>Bu tasarımı WhatsApp'tan iste</a>
-          </div>
-        </div>
-        <div class="info">
-          <h3>Anahtarlık</h3>
-          <p>İsminizle ya da logonuzla, kişiye özel anahtarlık.</p>
-          <p class="price"><strong>50 TL</strong><span>'den başlayan</span></p>
-          <a class="btn btn-wa" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. Anahtarlık hakkında bilgi almak istiyorum." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>Sipariş ver</a>
-          <a class="btn btn-ask" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. Anahtarlık hakkında bir sorum var." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>WhatsApp'tan sor</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="well">
-          <div class="printable" style="--dur:1.6s;--n:18">
-            <div class="obj"><svg viewBox="0 0 120 100" role="img" aria-label="Tabela ikonu"><path d="M60 8 44 26M60 8l16 18" stroke="#5c6168" stroke-width="3" fill="none"/><circle cx="60" cy="8" r="4" fill="#5c6168"/><rect x="14" y="26" width="92" height="50" rx="8" fill="url(#met2)"/><rect x="20" y="32" width="80" height="38" rx="5" fill="none" stroke="#8a8f96" stroke-width="1.5"/><text x="60" y="58" text-anchor="middle" font-family="Anybody,sans-serif" font-weight="800" font-size="20" fill="#eceef0">KASA</text></svg></div>
-            <div class="gantry" aria-hidden="true"><span class="rail"></span><span class="head"><svg><use href="#nozzle"/></svg></span></div>
-          </div>
-        </div>
-        <div class="info">
-          <h3>Tabela</h3>
-          <p>Kasa, lavabo, depo gibi işletme tabelaları. Yazı ve ölçü size göre.</p>
-          <p class="price"><strong>280 TL</strong><span>'den başlayan</span></p>
-          <a class="btn btn-wa" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. Tabela hakkında bilgi almak istiyorum." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>Sipariş ver</a>
-          <a class="btn btn-ask" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. Tabela hakkında bir sorum var." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>WhatsApp'tan sor</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="well">
-          <div class="printable" style="--dur:1.6s;--n:18">
-            <div class="obj"><svg viewBox="0 0 120 100" role="img" aria-label="Çakmaklık ikonu"><rect x="42" y="10" width="36" height="82" rx="9" fill="url(#met2)"/><rect x="48" y="4" width="24" height="14" rx="4" fill="#9ca1a8"/><g fill="none" stroke="#9ca1a8" stroke-width="2"><path d="M50 36h20M50 46h20M50 56h20M50 66h20"/></g></svg></div>
-            <div class="gantry" aria-hidden="true"><span class="rail"></span><span class="head"><svg><use href="#nozzle"/></svg></span></div>
-          </div>
-        </div>
-        <div class="info">
-          <h3>Çakmaklık</h3>
-          <p>Çakmağınızı koruyan, desenli ya da yazılı kılıf.</p>
-          <p class="price"><strong>50 TL</strong><span>'den başlayan</span></p>
-          <a class="btn btn-wa" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. Çakmaklık hakkında bilgi almak istiyorum." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>Sipariş ver</a>
-          <a class="btn btn-ask" data-msg="Merhaba, SPECİO 3D sitesinden yazıyorum. Çakmaklık hakkında bir sorum var." href="https://wa.me/905526985007"><svg aria-hidden="true"><use href="#wa-i"/></svg>WhatsApp'tan sor</a>
-        </div>
-      </article>
+    <div class="cat-bar" role="toolbar" aria-label="Kategoriye göre süz">
+      <button type="button" class="chip" aria-pressed="true" data-cat="all">Tümü <span class="cnt"></span></button>
+      <button type="button" class="chip" aria-pressed="false" data-cat="isletme">İşletmeler <span class="cnt"></span></button>
+      <button type="button" class="chip" aria-pressed="false" data-cat="anahtarlik">Anahtarlık <span class="cnt"></span></button>
+      <button type="button" class="chip" aria-pressed="false" data-cat="hediye">Hediye ve kişiye özel <span class="cnt"></span></button>
+      <button type="button" class="chip" aria-pressed="false" data-cat="ofis">Masaüstü ve ofis <span class="cnt"></span></button>
     </div>
-    <p class="note">Ürün fotoğrafları yakında eklenecek.</p>
+    <div class="catalog" id="catalog" aria-live="polite"></div>
+    <p class="note">Görseller tasarım önizlemesidir. Yazı, renk ve ölçü siparişine göre basılır.</p>
+
+    <dialog class="pd" id="pd" aria-labelledby="pd-title">
+      <form method="dialog" class="pd-close-f"><button class="pd-x" aria-label="Kapat">&times;</button></form>
+      <div class="pd-grid">
+        <div class="pd-media">
+          <img id="pd-img" alt="" width="760" height="760">
+          <div class="pd-thumbs" id="pd-thumbs"></div>
+        </div>
+        <div class="pd-info">
+          <p class="pd-cat" id="pd-cat"></p>
+          <h3 id="pd-title"></h3>
+          <p id="pd-desc"></p>
+          <div class="pd-field" id="pd-colors-f">
+            <span class="lbl">Renk: <b id="pd-color-name"></b></span>
+            <div class="swatches" id="pd-colors" role="radiogroup" aria-label="Renk seç"></div>
+          </div>
+          <div class="pd-field" id="pd-text-f">
+            <label for="pd-text" class="lbl">Üzerine yazılacak yazı</label>
+            <input id="pd-text" type="text" maxlength="40" autocomplete="off" placeholder="Örn. isim, işletme adı, tarih…">
+            <p class="hint">Sen söyle, biz yazalım. Taslağını WhatsApp'tan gönderip onayını alırız.</p>
+          </div>
+          <div class="pd-field" id="pd-size-f">
+            <span class="lbl">Ölçü (milimetre)</span>
+            <div class="size-row">
+              <label>Genişlik<input id="pd-w" type="number" inputmode="numeric" min="50" max="1000" step="10" value="400"></label>
+              <span aria-hidden="true">×</span>
+              <label>Yükseklik<input id="pd-h" type="number" inputmode="numeric" min="50" max="1000" step="10" value="150"></label>
+            </div>
+            <p class="hint" id="pd-size-note"></p>
+          </div>
+          <p class="price pd-price"><strong id="pd-price"></strong><span id="pd-price-sfx"></span></p>
+          <a class="btn btn-wa" id="pd-order" href="https://wa.me/905526985007" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa-i"/></svg>WhatsApp'tan sipariş ver</a>
+        </div>
+      </div>
+    </dialog>
+
   </div>
 </section>
 
@@ -1459,5 +1497,228 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
   else initGsap();
 })();
 </script>
+<script>
+/* ---------- ürün kataloğu ----------
+   Ürünler tek listede. Fiyat türü: "sabit" (net başlangıç), "boyut" (ölçüye göre konuşulur),
+   "alan" (müşteri ölçüyü girer, fiyat anında hesaplanır). Sipariş WhatsApp'a hazır mesajla gider. */
+(() => {
+  const WA = '905526985007';
+  const COLORS = {siyah:['Siyah','#22252a'],beyaz:['Beyaz','#f4f4f2'],gri:['Gri','#9ca1a8'],lacivert:['Lacivert','#1f2f57'],pembe:['Pembe','#ec9fb8'],turkuaz:['Turkuaz','#4cc7c4'],seffaf:['Şeffaf','linear-gradient(135deg,#fff,#dfe6ea 55%,#c9d3d8)'],kirmizi:['Kırmızı','#c9302c']};
+  const STD = ['siyah','beyaz','gri','lacivert','pembe','turkuaz'];
+  const CATS = {isletme:'İşletmeler',anahtarlik:'Anahtarlık',hediye:'Hediye ve kişiye özel',ofis:'Masaüstü ve ofis'};
+  const P = [
+    ['ozel-tabela','Özel tabela','isletme',300,'alan',STD,1,'Kasa, lavabo, depo, personel, kapı ya da yönlendirme tabelası. Yazıyı sen söyle, ölçüyü sen belirle; fiyat anında çıksın.'],
+    ['masa-numarasi-standi','Masa numarası standı','isletme',150,'sabit',STD,1,'Kafe ve restoranlar için masa numarası standı. Toplu siparişte adet fiyatı düşer.'],
+    ['qr-menu-standi','QR menü standı','isletme',250,'boyut',STD,1,'İşletmenin QR menüsü ve logosuyla masa standı.'],
+    ['wifi-qr-standi','Wi-Fi QR standı','isletme',200,'sabit',STD,1,'Müşterilerin okutunca Wi-Fi’a bağlandığı QR stand.'],
+    ['nfc-yorum-standi','NFC yorum standı','isletme',350,'sabit',STD,1,'Telefonu dokundurunca Google yorum sayfası açılır; işletmene yorum toplar.'],
+    ['fiyat-etiketi-standi','Fiyat etiketi standı','isletme',80,'sabit',STD,0,'Raf kenarına takılan, değiştirilebilir fiyat etiketliği.'],
+    ['rezervasyon-masa-karti','Rezervasyon masa kartı','isletme',120,'sabit',STD,1,'Masalar için şık “Rezerve” kartı.'],
+    ['vitrin-logo-yazisi','Vitrin logo yazısı','isletme',500,'boyut',STD.concat('seffaf'),1,'Markanın adı vitrinde ya da tezgâhta; şeffaf seçenekle ışıklı kullanılabilir.'],
+    ['isimli-anahtarlik','İsimli anahtarlık','anahtarlik',100,'sabit',STD,1,'Dilediğin isimle tek parça anahtarlık.'],
+    ['harfli-anahtarlik','Harfli anahtarlık','anahtarlik',80,'sabit',STD,1,'Baş harfin ya da sevdiğin bir harf.'],
+    ['plakali-anahtarlik','Plakalı anahtarlık','anahtarlik',120,'sabit',STD,1,'Aracının plakası, mini plaka anahtarlıkta.'],
+    ['logolu-anahtarlik','Logolu anahtarlık','anahtarlik',100,'sabit',STD,1,'İşletmenin logosuyla anahtarlık; toplu siparişte adet fiyatı düşer.'],
+    ['esnek-anahtarlik','Esnek anahtarlık','anahtarlik',90,'sabit',['kirmizi','siyah'],0,'Hafif esneyen, darbelere dayanıklı anahtarlık.'],
+    ['araba-anahtarlik','Araba anahtarlık','anahtarlik',100,'sabit',STD,0,'Spor araba silüetli yuvarlak anahtarlık.'],
+    ['sehir-haritali-anahtarlik','Şehir haritalı anahtarlık','anahtarlik',130,'sabit',STD,1,'Sokak sokak şehir haritası; istediğin şehri yaz.'],
+    ['burc-anahtarlik','Burç anahtarlık','anahtarlik',90,'sabit',STD,0,'12 burcun simgesi; burcunu sipariş notunda yaz.'],
+    ['mini-figur-anahtarlik','Mini figür anahtarlık','anahtarlik',120,'sabit',STD,0,'Sevimli mini robot figürlü anahtarlık.'],
+    ['canta-bagaj-etiketi','Çanta / bagaj etiketi','anahtarlik',110,'sabit',STD,1,'Valiz ve çantalar için isimli etiket.'],
+    ['kedi-anahtarlik','Kedi anahtarlık','anahtarlik',90,'sabit',STD,0,'Minimal kedi silüetli anahtarlık.'],
+    ['acacakli-anahtarlik','Açacaklı anahtarlık','anahtarlik',120,'sabit',STD,1,'Şişe açacağı da olan pratik anahtarlık.'],
+    ['yildiz-anahtarlik','Yıldız anahtarlık','anahtarlik',70,'sabit',STD,0,'Sade yıldız anahtarlık.'],
+    ['ejderha-cakmaklik','Ejderhalı çakmaklık','hediye',50,'sabit',STD,0,'Çakmağını koruyan, ejderha işlemeli kılıf. Detayını sayfanın arkasında dönen 3D modelde görebilirsin.'],
+    ['isimli-kartlik','İsimli kartlık','hediye',250,'boyut',STD,1,'Masaya kartvizit kutusu; önünde ayrı parça isim plakası.'],
+    ['isimli-lamba','İsimli lamba','hediye',450,'boyut',['beyaz','seffaf'],1,'Işık yanınca isim beliren gece lambası.'],
+    ['dogum-gunu-standi','Doğum günü pasta süsü','hediye',250,'boyut',STD,1,'İsimli “İyi ki doğdun” pasta süsü.'],
+    ['yildonumu-hediyesi','Yıldönümü hediyesi','hediye',350,'boyut',STD,1,'Baş harfler ve tarihle kalp plaket.'],
+    ['baby-shower-figuru','Baby shower figürü','hediye',300,'boyut',['beyaz','pembe','turkuaz','gri'],1,'Tabanında yazı olabilen sevimli ayıcık figürü.'],
+    ['harf-susu','Harf süsü','hediye',150,'boyut',STD,1,'Raf ve masa için büyük dekoratif harf.'],
+    ['aile-ismi-tabelasi','Aile ismi tabelası','hediye',400,'boyut',STD,1,'Kapıya ya da duvara aile ismi tabelası.'],
+    ['cift-anahtarlik','Çift anahtarlık','hediye',180,'sabit',STD,1,'Birleşince kalp olan iki parça anahtarlık.'],
+    ['cocuk-odasi-ismi','Çocuk odası ismi','hediye',350,'boyut',['beyaz','pembe','turkuaz','gri'],1,'Yıldızlı, kabarık harfli isim süsü.'],
+    ['ev-hediyesi-seti','Ev hediyesi seti','hediye',500,'sabit',STD,1,'Yazılı anahtar askısı, bardak altlığı ve saksıdan oluşan set.'],
+    ['kalemlik','Kalemlik','ofis',180,'sabit',STD,0,'Petek desenli kalemlik.'],
+    ['telefon-standi','Telefon standı','ofis',150,'sabit',STD,0,'Kablo yuvalı sade telefon standı.'],
+    ['tablet-standi','Tablet standı','ofis',220,'sabit',STD,0,'Sağlam, eğimli tablet standı.'],
+    ['laptop-yukseltici','Laptop yükseltici','ofis',450,'sabit',['siyah','beyaz','gri','lacivert'],0,'Ekranı göz hizasına kaldıran laptop standı.'],
+    ['kablo-duzenleyici','Kablo düzenleyici','ofis',100,'sabit',STD,0,'Masa kenarına yapışan kablo klipsleri (set).'],
+    ['kulaklik-askisi','Kulaklık askısı','ofis',250,'sabit',STD,0,'Ağırlıklı tabanlı kulaklık standı.'],
+    ['post-it-standi','Post-it standı','ofis',150,'sabit',STD,0,'Kalem yuvalı not kâğıdı tablası.'],
+    ['kartvizitlik','Kartvizitlik','ofis',150,'sabit',STD,1,'İnce, eğimli kartvizit standı; isim ya da logo eklenebilir.'],
+    ['saat-standi','Saat standı','ofis',200,'sabit',STD,0,'Kol saatin için kavisli stand.'],
+    ['monitor-alti-raf','Monitör altı raf','ofis',600,'boyut',['siyah','beyaz','gri','lacivert'],0,'Altında saklama bölmesi olan monitör yükseltici.'],
+    ['fotograf-cercevesi','Fotoğraf çerçevesi','ofis',200,'boyut',STD,1,'Basamaklı çerçeveli masa üstü fotoğraf çerçevesi.'],
+    ['atasilik','Ataşlık','ofis',100,'sabit',STD,0,'Ataş ve küçük eşyalar için kâse.'],
+    ['mouse-kablo-tutucu','Mouse kablo tutucu','ofis',80,'sabit',STD,0,'Mouse kablosunu masadan kaldıran tutucu.'],
+    ['ofis-organizer-seti','Ofis organizer seti','ofis',550,'sabit',['siyah','beyaz','gri','lacivert'],0,'Kalemlik, tepsi ve telefon yuvalı masa düzenleyici.']
+  ].map(r => ({id:r[0],name:r[1],cat:r[2],price:r[3],type:r[4],colors:r[5],custom:!!r[6],desc:r[7]}));
+  const HAS_LINEUP = new Set(['isimli-anahtarlik','harfli-anahtarlik','logolu-anahtarlik','araba-anahtarlik','sehir-haritali-anahtarlik','burc-anahtarlik','mini-figur-anahtarlik','kedi-anahtarlik','acacakli-anahtarlik','yildiz-anahtarlik']);
+  const img = (id, sfx) => 'img/urunler/' + id + (sfx || '') + '.webp';
+  const tl = n => n.toLocaleString('tr-TR') + ' TL';
+
+  /* tabela fiyatı: senin iki örneğinden: 400×150 mm = 600 TL (2 parça), 70×240 mm = 300 TL */
+  const PLATE = 256;
+  const signPrice = (w, h) => {
+    const cm2 = (w * h) / 100;
+    const per = (600 - 300) / (600 - 168), base = 300 - per * 168;
+    return Math.max(300, Math.ceil((base + per * cm2) / 10) * 10);
+  };
+  const parts = (w, h) => Math.ceil(w / PLATE) * Math.ceil(h / PLATE);
+
+  const grid = document.getElementById('catalog');
+  if (!grid) return;
+  grid.innerHTML = P.map((p, i) => `
+    <button type="button" class="pcard" data-id="${p.id}" data-cat="${p.cat}" style="--i:${i % 12}" aria-label="${p.name}, ${tl(p.price)}'den başlayan. Ayrıntıları aç">
+      ${p.custom ? '<span class="tag">Kişiye özel</span>' : ''}
+      <span class="ph"><img src="${img(p.id)}" alt="" loading="lazy" decoding="async" width="760" height="760"></span>
+      <span class="bd"><h3>${p.name}</h3>
+        <span class="dots" aria-hidden="true">${p.colors.map(c => `<i style="background:${COLORS[c][1]}"></i>`).join('')}</span>
+        <span class="pr"><b>${tl(p.price)}</b>'den başlayan</span></span>
+    </button>`).join('');
+
+  const chips = [...document.querySelectorAll('.cat-bar .chip')];
+  chips.forEach(c => {
+    const k = c.dataset.cat;
+    c.querySelector('.cnt').textContent = '(' + (k === 'all' ? P.length : P.filter(p => p.cat === k).length) + ')';
+    c.addEventListener('click', () => {
+      chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+      grid.querySelectorAll('.pcard').forEach((el, i) => {
+        const show = k === 'all' || el.dataset.cat === k;
+        el.hidden = !show;
+        if (show) { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }
+      });
+    });
+  });
+
+  /* ürün penceresi */
+  const dlg = document.getElementById('pd');
+  const $ = id => document.getElementById(id);
+  let cur = null, color = null;
+  const update = () => {
+    const p = cur; if (!p) return;
+    let price = p.price, note = '';
+    if (p.type === 'alan') {
+      const w = Math.min(1000, Math.max(50, +$('pd-w').value || 0)), h = Math.min(1000, Math.max(50, +$('pd-h').value || 0));
+      price = signPrice(w, h);
+      const n = parts(w, h);
+      note = n > 1 ? `Bu boyut baskı tablasına sığmıyor: ${n} parça basılıp birleştirilerek hazırlanır. İşçilik fiyata dahil.` : 'Tek parça basılır.';
+      $('pd-price').textContent = tl(price); $('pd-price-sfx').textContent = ' (tahmini)';
+    } else {
+      $('pd-price').textContent = tl(price); $('pd-price-sfx').textContent = "'den başlayan";
+    }
+    $('pd-size-note').textContent = note;
+    const lines = ['Merhaba, SPECİO 3D sitesinden yazıyorum.', 'Ürün: ' + p.name];
+    if (color) lines.push('Renk: ' + COLORS[color][0]);
+    const t = $('pd-text').value.trim();
+    if (p.custom && t) lines.push('Yazı: ' + t);
+    if (p.type === 'alan') lines.push('Ölçü: ' + $('pd-w').value + ' × ' + $('pd-h').value + ' mm (sitedeki fiyat: ' + tl(price) + ')');
+    else lines.push('Sitedeki fiyat: ' + tl(price) + "'den başlayan");
+    $('pd-order').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+  };
+  const setImg = (src, alt) => { $('pd-img').src = src; $('pd-img').alt = alt; };
+  const open = id => {
+    cur = P.find(p => p.id === id); if (!cur) return;
+    const p = cur; color = p.colors[0];
+    $('pd-cat').textContent = CATS[p.cat];
+    $('pd-title').textContent = p.name;
+    $('pd-desc').textContent = p.desc;
+    setImg(img(p.id), p.name);
+    const th = $('pd-thumbs'); th.innerHTML = '';
+    if (HAS_LINEUP.has(p.id)) {
+      [[img(p.id), p.name], [img(p.id, '-renkler'), p.name + ' renk seçenekleri']].forEach(([src, alt], i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0));
+        b.setAttribute('aria-label', i ? 'Renk seçeneklerini göster' : 'Ürün görselini göster');
+        b.innerHTML = `<img src="${src}" alt="">`;
+        b.onclick = () => { setImg(src, alt); th.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
+        th.appendChild(b);
+      });
+    }
+    const sw = $('pd-colors'); sw.innerHTML = '';
+    p.colors.forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(c === color)); b.setAttribute('aria-label', COLORS[c][0]);
+      b.style.background = COLORS[c][1];
+      b.onclick = () => { color = c; sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === b))); $('pd-color-name').textContent = COLORS[c][0]; update(); };
+      sw.appendChild(b);
+    });
+    $('pd-color-name').textContent = COLORS[color][0];
+    $('pd-text-f').hidden = !p.custom; $('pd-text').value = '';
+    $('pd-size-f').hidden = p.type !== 'alan';
+    update();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  };
+  ['pd-text', 'pd-w', 'pd-h'].forEach(id => $(id).addEventListener('input', update));
+  grid.addEventListener('click', e => { const c = e.target.closest('.pcard'); if (c) open(c.dataset.id); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+/* ---------- arka planda dönen 3D ejderhalı çakmaklık ----------
+   Kendi bastığımız modelin sıkıştırılmış hali (model/ejderha-cakmaklik.glb, ~340 KB).
+   Gri metalik malzeme, petrol mavisi kenar ışığı. Fare ve kaydırmayla hafifçe yön değiştirir.
+   Sakin modda ve hareket azaltmada döndürmez; sekme gizliyken çizmez. */
+const canvas = document.getElementById('dragon3d');
+if (canvas) {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = async () => {
+    try {
+      const THREE = await import('three');
+      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+      const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
+      const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, root.classList.contains('lite') ? 1 : 1.75));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      const cam = new THREE.PerspectiveCamera(28, 1, 1, 1000);
+      cam.position.set(0, 0, 230);
+      const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-60, 120, 140); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x5fa8b3, 3.2); rim.position.set(120, 40, -120); scene.add(rim);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+      const draco = new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+      const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync('model/ejderha-cakmaklik.glb');
+      const mat = new THREE.MeshStandardMaterial({ color: 0x9aa0a7, metalness: 0.85, roughness: 0.38 });
+      const pivot = new THREE.Group();
+      gltf.scene.traverse(o => { if (o.isMesh) { o.material = mat; o.geometry.computeVertexNormals(); } });
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      gltf.scene.position.sub(box.getCenter(new THREE.Vector3()));
+      pivot.add(gltf.scene); scene.add(pivot);
+      const size = box.getSize(new THREE.Vector3());
+      const fit = () => {
+        const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+        renderer.setSize(w, h, false); cam.aspect = w / h;
+        const fov = THREE.MathUtils.degToRad(cam.fov);
+        const dH = (size.y * 1.08) / 2 / Math.tan(fov / 2), dW = (Math.max(size.x, size.z) * 1.15) / 2 / Math.tan(fov / 2) / cam.aspect;
+        cam.position.z = Math.max(dH, dW); cam.updateProjectionMatrix();
+      };
+      fit(); addEventListener('resize', fit);
+      let mx = 0, my = 0, tx = 0, ty = 0;
+      addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+      let angle = 0.6, last = performance.now();
+      const loop = now => {
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
+        const still = reduce || root.classList.contains('calm');
+        if (!still) angle += dt * 0.35;
+        tx += (my * 0.25 - tx) * 0.05; ty += (mx * 0.6 - ty) * 0.05;
+        pivot.rotation.set(tx, angle + ty, 0);
+        const sy = scrollY, H = innerHeight;
+        canvas.parentElement.style.setProperty('--dy', (-sy * 0.12).toFixed(1) + 'px');
+        canvas.parentElement.style.setProperty('--do', Math.max(.35, 1 - sy / (H * 3)).toFixed(3));
+        if (!document.hidden) renderer.render(scene, cam);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    } catch (e) { canvas.classList.add('off'); }
+  };
+  if (document.readyState === 'complete') setTimeout(start, 300); else addEventListener('load', () => setTimeout(start, 300));
+}
+</script>
+
 </body>
 </html>
