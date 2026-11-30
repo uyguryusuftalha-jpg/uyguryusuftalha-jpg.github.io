@@ -1,7 +1,7 @@
 /* SPECİO 3D ürün listesi. Bu dosyayı elle değil, yonetim/panel.html ile düzenle. */
 window.SPECIO_URUNLER = {
   "surum": 1,
-  "guncelleme": "2026-11-30T01:42:01.469Z",
+  "guncelleme": "2026-11-30T03:00:48.538Z",
   "kategoriler": [
     {
       "id": "isletme",
@@ -152,7 +152,7 @@ window.SPECIO_URUNLER = {
         "turkuaz"
       ],
       "fiyatTuru": "baslayan",
-      "fiyat": 250
+      "fiyat": 300
     },
     {
       "id": "wifi-qr-standi",
@@ -340,8 +340,8 @@ window.SPECIO_URUNLER = {
         "pembe",
         "turkuaz"
       ],
-      "fiyatTuru": "baslayan",
-      "fiyat": 150
+      "fiyatTuru": "net",
+      "fiyat": 200
     },
     {
       "id": "logolu-anahtarlik",
