@@ -707,7 +707,11 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
 .pd-x{margin:10px;width:48px;height:48px;border-radius:50%;border:0;background:var(--graphite);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:22px}
 @media (max-width:760px){.pd-grid{grid-template-columns:1fr;padding:14px;gap:16px}}
+.pd-media{position:relative;container-type:inline-size}
 .pd-media img{width:100%;border-radius:16px;background:#dfe2e5}
+.pd-pv{position:absolute;left:50%;top:70cqw;transform:translateX(-50%) rotate(-2deg);max-width:86%;padding:12px 22px;border-radius:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.18),0 14px 28px -12px rgba(0,0,0,.55);pointer-events:none}
+.pd-pv[hidden]{display:none}
+.pd-pv span{display:block;font:850 clamp(24px,3.4vw,38px)/1.05 var(--display);font-variation-settings:"wdth" 115;color:var(--pv-ink,#fff);overflow-wrap:anywhere;text-align:center}
 .pd-thumbs{display:flex;gap:10px;margin-top:10px}
 .pd-thumbs button{width:72px;height:72px;padding:0;border-radius:12px;border:2px solid transparent;overflow:hidden;cursor:pointer;background:none}
 .pd-thumbs button[aria-pressed="true"]{border-color:var(--petrol)}
@@ -837,11 +841,6 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
       <p class="lead">Bir ürüne dokun: rengini seç, üzerine ne yazılacağını söyle, siparişini WhatsApp'tan tek tuşla gönder. Tabelada ölçünü gir, fiyat anında çıksın.</p>
     </div>
     <div class="cat-bar" role="toolbar" aria-label="Kategoriye göre süz">
-      <button type="button" class="chip" aria-pressed="true" data-cat="all">Tümü <span class="cnt"></span></button>
-      <button type="button" class="chip" aria-pressed="false" data-cat="isletme">İşletmeler <span class="cnt"></span></button>
-      <button type="button" class="chip" aria-pressed="false" data-cat="anahtarlik">Anahtarlık <span class="cnt"></span></button>
-      <button type="button" class="chip" aria-pressed="false" data-cat="hediye">Hediye ve kişiye özel <span class="cnt"></span></button>
-      <button type="button" class="chip" aria-pressed="false" data-cat="ofis">Masaüstü ve ofis <span class="cnt"></span></button>
     </div>
     <div class="catalog" id="catalog" aria-live="polite"></div>
     <p class="note">Görseller tasarım önizlemesidir. Yazı, renk ve ölçü siparişine göre basılır.</p>
@@ -851,6 +850,7 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
       <div class="pd-grid">
         <div class="pd-media">
           <img id="pd-img" alt="" width="760" height="760">
+          <div class="pd-pv" id="pd-pv" hidden aria-hidden="true"><span id="pd-pv-t"></span></div>
           <div class="pd-thumbs" id="pd-thumbs"></div>
         </div>
         <div class="pd-info">
@@ -1496,155 +1496,160 @@ a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(31,90,
   else initGsap();
 })();
 </script>
+<script src="urunler.js"></script>
 <script>
 /* ---------- ürün kataloğu ----------
-   Ürünler tek listede. Fiyat türü: "sabit" (net başlangıç), "boyut" (ölçüye göre konuşulur),
-   "alan" (müşteri ölçüyü girer, fiyat anında hesaplanır). Sipariş WhatsApp'a hazır mesajla gider. */
+   Ürünler, kategoriler, renkler ve fiyatlar urunler.js dosyasında; yonetim/panel.html ile düzenlenir.
+   Buraya ürün yazma. Fiyat türü: "net", "baslayan" ("…'den başlayan"), "boyut" (müşteri ölçüyü girer,
+   fiyat = taban + mm² fiyatı × alan). Bütün metinler sayfaya textContent ile basılır. */
 (() => {
   const WA = '905526985007';
-  const COLORS = {siyah:['Siyah','#22252a'],beyaz:['Beyaz','#f4f4f2'],gri:['Gri','#9ca1a8'],lacivert:['Lacivert','#1f2f57'],pembe:['Pembe','#ec9fb8'],turkuaz:['Turkuaz','#4cc7c4'],seffaf:['Şeffaf','linear-gradient(135deg,#fff,#dfe6ea 55%,#c9d3d8)'],kirmizi:['Kırmızı','#c9302c']};
-  const STD = ['siyah','beyaz','gri','lacivert','pembe','turkuaz'];
-  const CATS = {isletme:'İşletmeler',anahtarlik:'Anahtarlık',hediye:'Hediye ve kişiye özel',ofis:'Masaüstü ve ofis'};
-  const P = [
-    ['ozel-tabela','Özel tabela','isletme',300,'alan',STD,1,'Kasa, lavabo, depo, personel, kapı ya da yönlendirme tabelası. Yazıyı sen söyle, ölçüyü sen belirle; fiyat anında çıksın.'],
-    ['masa-numarasi-standi','Masa numarası standı','isletme',100,'sabit',STD,1,'Kafe ve restoranlar için masa numarası standı. Toplu siparişte adet fiyatı düşer.'],
-    ['qr-menu-standi','QR menü standı','isletme',250,'boyut',STD,1,'İşletmenin QR menüsü ve logosuyla masa standı.'],
-    ['wifi-qr-standi','Wi-Fi QR standı','isletme',200,'sabit',STD,1,'Müşterilerin okutunca Wi-Fi’a bağlandığı QR stand.'],
-    ['nfc-yorum-standi','NFC yorum standı','isletme',350,'sabit',STD,1,'Telefonu dokundurunca Google yorum sayfası açılır; işletmene yorum toplar.'],
-    ['fiyat-etiketi-standi','Fiyat etiketi standı','isletme',80,'sabit',STD,0,'Raf kenarına takılan, değiştirilebilir fiyat etiketliği.'],
-    ['rezervasyon-masa-karti','Rezervasyon masa kartı','isletme',120,'sabit',STD,1,'Masalar için şık “Rezerve” kartı.'],
-    ['vitrin-logo-yazisi','Vitrin logo yazısı','isletme',500,'boyut',STD.concat('seffaf'),1,'Markanın adı vitrinde ya da tezgâhta; şeffaf seçenekle ışıklı kullanılabilir.'],
-    ['isimli-anahtarlik','İsimli anahtarlık','anahtarlik',100,'sabit',STD,1,'Dilediğin isimle tek parça anahtarlık.'],
-    ['harfli-anahtarlik','Harfli anahtarlık','anahtarlik',80,'sabit',STD,1,'Baş harfin ya da sevdiğin bir harf.'],
-    ['plakali-anahtarlik','Plakalı anahtarlık','anahtarlik',150,'sabit',STD,1,'Aracının plakası, mini plaka anahtarlıkta.'],
-    ['logolu-anahtarlik','Logolu anahtarlık','anahtarlik',100,'sabit',STD,1,'İşletmenin logosuyla anahtarlık; toplu siparişte adet fiyatı düşer.'],
-    ['esnek-anahtarlik','Esnek anahtarlık','anahtarlik',90,'sabit',['kirmizi','siyah'],0,'Hafif esneyen, darbelere dayanıklı anahtarlık.'],
-    ['araba-anahtarlik','Araba anahtarlık','anahtarlik',100,'sabit',STD,0,'Spor araba silüetli yuvarlak anahtarlık.'],
-    ['sehir-haritali-anahtarlik','Şehir haritalı anahtarlık','anahtarlik',130,'sabit',STD,1,'Sokak sokak şehir haritası; istediğin şehri yaz.'],
-    ['burc-anahtarlik','Burç anahtarlık','anahtarlik',90,'sabit',STD,0,'12 burcun simgesi; burcunu sipariş notunda yaz.'],
-    ['mini-figur-anahtarlik','Mini figür anahtarlık','anahtarlik',120,'sabit',STD,0,'Sevimli mini robot figürlü anahtarlık.'],
-    ['canta-bagaj-etiketi','Çanta / bagaj etiketi','anahtarlik',110,'sabit',STD,1,'Valiz ve çantalar için isimli etiket.'],
-    ['kedi-anahtarlik','Kedi anahtarlık','anahtarlik',90,'sabit',STD,0,'Minimal kedi silüetli anahtarlık.'],
-    ['acacakli-anahtarlik','Açacaklı anahtarlık','anahtarlik',120,'sabit',STD,1,'Şişe açacağı da olan pratik anahtarlık.'],
-    ['yildiz-anahtarlik','Yıldız anahtarlık','anahtarlik',70,'sabit',STD,0,'Sade yıldız anahtarlık.'],
-    ['ejderha-cakmaklik','Ejderhalı çakmaklık','hediye',50,'sabit',STD,0,'Çakmağını koruyan, ejderha işlemeli kılıf. Detayını sayfanın arkasında dönen 3D modelde görebilirsin.'],
-    ['isimli-kartlik','İsimli kartlık','hediye',250,'boyut',STD,1,'Masaya kartvizit kutusu; önünde ayrı parça isim plakası.'],
-    ['isimli-lamba','İsimli lamba','hediye',450,'boyut',['beyaz','seffaf'],1,'Işık yanınca isim beliren gece lambası.'],
-    ['dogum-gunu-standi','Doğum günü pasta süsü','hediye',250,'boyut',STD,1,'İsimli “İyi ki doğdun” pasta süsü.'],
-    ['yildonumu-hediyesi','Yıldönümü hediyesi','hediye',350,'boyut',STD,1,'Baş harfler ve tarihle kalp plaket.'],
-    ['baby-shower-figuru','Baby shower figürü','hediye',300,'boyut',['beyaz','pembe','turkuaz','gri'],1,'Tabanında yazı olabilen sevimli ayıcık figürü.'],
-    ['harf-susu','Harf süsü','hediye',150,'boyut',STD,1,'Raf ve masa için büyük dekoratif harf.'],
-    ['aile-ismi-tabelasi','Aile ismi tabelası','hediye',400,'boyut',STD,1,'Kapıya ya da duvara aile ismi tabelası.'],
-    ['cift-anahtarlik','Çift anahtarlık','hediye',180,'sabit',STD,1,'Birleşince kalp olan iki parça anahtarlık.'],
-    ['cocuk-odasi-ismi','Çocuk odası ismi','hediye',350,'boyut',['beyaz','pembe','turkuaz','gri'],1,'Yıldızlı, kabarık harfli isim süsü.'],
-    ['ev-hediyesi-seti','Ev hediyesi seti','hediye',500,'sabit',STD,1,'Yazılı anahtar askısı, bardak altlığı ve saksıdan oluşan set.'],
-    ['kalemlik','Kalemlik','ofis',180,'sabit',STD,0,'Petek desenli kalemlik.'],
-    ['telefon-standi','Telefon standı','ofis',150,'sabit',STD,0,'Kablo yuvalı sade telefon standı.'],
-    ['tablet-standi','Tablet standı','ofis',220,'sabit',STD,0,'Sağlam, eğimli tablet standı.'],
-    ['laptop-yukseltici','Laptop yükseltici','ofis',450,'sabit',['siyah','beyaz','gri','lacivert'],0,'Ekranı göz hizasına kaldıran laptop standı.'],
-    ['kablo-duzenleyici','Kablo düzenleyici','ofis',100,'sabit',STD,0,'Masa kenarına yapışan kablo klipsleri (set).'],
-    ['kulaklik-askisi','Kulaklık askısı','ofis',250,'sabit',STD,0,'Ağırlıklı tabanlı kulaklık standı.'],
-    ['post-it-standi','Post-it standı','ofis',150,'sabit',STD,0,'Kalem yuvalı not kâğıdı tablası.'],
-    ['kartvizitlik','Kartvizitlik','ofis',150,'sabit',STD,1,'İnce, eğimli kartvizit standı; isim ya da logo eklenebilir.'],
-    ['saat-standi','Saat standı','ofis',200,'sabit',STD,0,'Kol saatin için kavisli stand.'],
-    ['monitor-alti-raf','Monitör altı raf','ofis',600,'boyut',['siyah','beyaz','gri','lacivert'],0,'Altında saklama bölmesi olan monitör yükseltici.'],
-    ['fotograf-cercevesi','Fotoğraf çerçevesi','ofis',200,'boyut',STD,1,'Basamaklı çerçeveli masa üstü fotoğraf çerçevesi.'],
-    ['atasilik','Ataşlık','ofis',100,'sabit',STD,0,'Ataş ve küçük eşyalar için kâse.'],
-    ['mouse-kablo-tutucu','Mouse kablo tutucu','ofis',80,'sabit',STD,0,'Mouse kablosunu masadan kaldıran tutucu.'],
-    ['ofis-organizer-seti','Ofis organizer seti','ofis',550,'sabit',['siyah','beyaz','gri','lacivert'],0,'Kalemlik, tepsi ve telefon yuvalı masa düzenleyici.']
-  ].map(r => ({id:r[0],name:r[1],cat:r[2],price:r[3],type:r[4],colors:r[5],custom:!!r[6],desc:r[7]}));
-  const HAS_LINEUP = new Set(['isimli-anahtarlik','harfli-anahtarlik','logolu-anahtarlik','araba-anahtarlik','sehir-haritali-anahtarlik','burc-anahtarlik','mini-figur-anahtarlik','kedi-anahtarlik','acacakli-anahtarlik','yildiz-anahtarlik']);
-  const img = (id, sfx) => 'img/urunler/' + id + (sfx || '') + '.webp';
-  const tl = n => n.toLocaleString('tr-TR') + ' TL';
-
-  /* tabela fiyatı: senin iki örneğinden: 400×150 mm = 600 TL (2 parça), 70×240 mm = 300 TL */
-  const PLATE = 256;
-  const signPrice = (w, h) => {
-    const cm2 = (w * h) / 100;
-    const per = (600 - 300) / (600 - 168), base = 300 - per * 168;
-    return Math.max(300, Math.ceil((base + per * cm2) / 10) * 10);
-  };
-  const parts = (w, h) => Math.ceil(w / PLATE) * Math.ceil(h / PLATE);
-
+  const PLATE = 256; /* baskı tablası kenarı (mm): aşan kenar parça sayısını artırır */
   const grid = document.getElementById('catalog');
   if (!grid) return;
-  grid.innerHTML = P.map((p, i) => `
-    <button type="button" class="pcard" data-id="${p.id}" data-cat="${p.cat}" style="--i:${i % 12}" aria-label="${p.name}, ${tl(p.price)}'den başlayan. Ayrıntıları aç">
-      ${p.custom ? '<span class="tag">Kişiye özel</span>' : ''}
-      <span class="ph"><img src="${img(p.id)}" alt="" loading="lazy" decoding="async" width="760" height="760"></span>
-      <span class="bd"><h3>${p.name}</h3>
-        <span class="dots" aria-hidden="true">${p.colors.map(c => `<i style="background:${COLORS[c][1]}"></i>`).join('')}</span>
-        <span class="pr"><b>${tl(p.price)}</b>'den başlayan</span></span>
-    </button>`).join('');
+  const D = window.SPECIO_URUNLER;
+  if (!D || !Array.isArray(D.urunler)) {
+    const m = document.createElement('p'); m.className = 'note';
+    m.textContent = 'Ürün listesi şu an yüklenemedi. Siparişin için WhatsApp’tan yazabilirsin.';
+    grid.replaceWith(m); return;
+  }
+  const str = v => (typeof v === 'string' ? v : '');
+  const num = v => (typeof v === 'number' && isFinite(v) ? v : 0);
+  const safeImg = v => (/^gorseller\/[a-z0-9][a-z0-9._-]*\.(webp|jpe?g|png)$/i.test(str(v)) ? v : '');
+  const safeColor = v => (/^#[0-9a-f]{3,8}$/i.test(str(v)) || /^linear-gradient\([#0-9a-z%,.\s()]+\)$/i.test(str(v)) ? v : '#9ca1a8');
+  const CATS = new Map((D.kategoriler || []).map(k => [str(k.id), str(k.ad)]));
+  const COLORS = new Map((D.renkler || []).map(r => [str(r.id), { ad: str(r.ad) + (r.grup === 'esnek' ? ' (esnek)' : ''), kod: safeColor(r.kod) }]));
+  const tl = n => n.toLocaleString('tr-TR') + ' TL';
+  /* önizleme yazısı: açık renk zeminde koyu, koyu zeminde açık */
+  const ink = k => { const m = /^#([0-9a-f]{6})$/i.exec(k); if (!m) return '#2b2f35'; const v = parseInt(m[1], 16); return (0.299 * (v >> 16) + 0.587 * (v >> 8 & 255) + 0.114 * (v & 255)) > 150 ? '#2b2f35' : '#fff'; };
 
-  const chips = [...document.querySelectorAll('.cat-bar .chip')];
-  chips.forEach(c => {
-    const k = c.dataset.cat;
-    c.querySelector('.cnt').textContent = '(' + (k === 'all' ? P.length : P.filter(p => p.cat === k).length) + ')';
-    c.addEventListener('click', () => {
-      chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
-      grid.querySelectorAll('.pcard').forEach((el, i) => {
-        const show = k === 'all' || el.dataset.cat === k;
-        el.hidden = !show;
-        if (show) { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }
-      });
-    });
+  const sizeOf = p => {
+    const b = p.boyut || {};
+    const lo = Math.max(1, num(b.enKucukMm) || 50), hi = Math.max(lo, num(b.enBuyukMm) || 1000);
+    return { lo, hi };
+  };
+  const sizePrice = (p, w, h) => {
+    const b = p.boyut || {}, step = num(b.yuvarlama) || 10;
+    const raw = num(b.taban) + num(b.mm2Fiyat) * w * h;
+    return Math.max(num(b.enAzFiyat), Math.ceil(raw / step - 1e-9) * step);
+  };
+  const parts = (w, h) => Math.ceil(w / PLATE) * Math.ceil(h / PLATE);
+  const startPrice = p => (p.fiyatTuru === 'boyut' ? sizePrice(p, sizeOf(p).lo, sizeOf(p).lo) : num(p.fiyat));
+  const sfx = p => (p.fiyatTuru === 'net' ? '' : "'den başlayan");
+
+  /* görünür ürünler: öne çıkanlar üstte, sonra sıra numarasına göre */
+  const P = D.urunler
+    .filter(p => p && p.gorunur !== false && str(p.id) && CATS.has(str(p.kategori)) && safeImg(p.gorsel))
+    .map(p => ({ ...p, renkler: (Array.isArray(p.renkler) ? p.renkler : []).filter(c => COLORS.has(c)), ekGorseller: (Array.isArray(p.ekGorseller) ? p.ekGorseller : []).filter(safeImg) }))
+    .sort((a, b) => (b.oneCikan === true) - (a.oneCikan === true) || num(a.sira) - num(b.sira));
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  P.forEach((p, i) => {
+    const b = el('button', 'pcard'); b.type = 'button';
+    b.dataset.id = p.id; b.dataset.cat = p.kategori; b.style.setProperty('--i', i % 12);
+    b.setAttribute('aria-label', p.ad + ', ' + tl(startPrice(p)) + sfx(p) + '. Ayrıntıları aç');
+    if (p.kisiyeOzel) b.append(el('span', 'tag', 'Kişiye özel'));
+    const ph = el('span', 'ph'), im = document.createElement('img');
+    im.src = p.gorsel; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 760; im.height = 760;
+    ph.append(im);
+    const bd = el('span', 'bd');
+    bd.append(el('h3', null, p.ad));
+    const dots = el('span', 'dots'); dots.setAttribute('aria-hidden', 'true');
+    p.renkler.forEach(c => { const d = el('i'); d.style.background = COLORS.get(c).kod; dots.append(d); });
+    const pr = el('span', 'pr'); pr.append(el('b', null, tl(startPrice(p))), sfx(p));
+    bd.append(dots, pr);
+    b.append(ph, bd);
+    grid.append(b);
   });
+
+  /* kategori düğmeleri: sadece içinde görünür ürün olan kategoriler */
+  const bar = document.querySelector('.cat-bar');
+  bar.textContent = '';
+  const chipFor = (k, ad, n) => {
+    const c = el('button', 'chip'); c.type = 'button'; c.dataset.cat = k;
+    c.setAttribute('aria-pressed', String(k === 'all'));
+    c.append(ad + ' ', el('span', 'cnt', '(' + n + ')'));
+    bar.append(c); return c;
+  };
+  const chips = [chipFor('all', 'Tümü', P.length)];
+  CATS.forEach((ad, k) => { const n = P.filter(p => p.kategori === k).length; if (n) chips.push(chipFor(k, ad, n)); });
+  chips.forEach(c => c.addEventListener('click', () => {
+    const k = c.dataset.cat;
+    chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    grid.querySelectorAll('.pcard').forEach(card => {
+      const show = k === 'all' || card.dataset.cat === k;
+      card.hidden = !show;
+      if (show) { card.style.animation = 'none'; card.offsetHeight; card.style.animation = ''; }
+    });
+  }));
 
   /* ürün penceresi */
   const dlg = document.getElementById('pd');
   const $ = id => document.getElementById(id);
   let cur = null, color = null;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const update = () => {
     const p = cur; if (!p) return;
-    let price = p.price, note = '';
-    if (p.type === 'alan') {
-      const w = Math.min(1000, Math.max(50, +$('pd-w').value || 0)), h = Math.min(1000, Math.max(50, +$('pd-h').value || 0));
-      price = signPrice(w, h);
+    let price = startPrice(p), note = '', w = 0, h = 0;
+    if (p.fiyatTuru === 'boyut') {
+      const { lo, hi } = sizeOf(p);
+      const rw = +$('pd-w').value || 0, rh = +$('pd-h').value || 0;
+      w = clamp(rw, lo, hi); h = clamp(rh, lo, hi);
+      price = sizePrice(p, w, h);
       const n = parts(w, h);
-      note = n > 1 ? `Bu boyut baskı tablasına sığmıyor: ${n} parça basılıp birleştirilerek hazırlanır. İşçilik fiyata dahil.` : 'Tek parça basılır.';
+      note = (rw !== w || rh !== h ? `Ölçü en az ${lo}, en çok ${hi} mm olabilir; fiyat ${w} × ${h} mm için hesaplandı. ` : '') +
+        (n > 1 ? `Bu boyut baskı tablasına sığmıyor: ${n} parça basılıp birleştirilerek hazırlanır. İşçilik fiyata dahil.` : 'Tek parça basılır.');
       $('pd-price').textContent = tl(price); $('pd-price-sfx').textContent = ' (tahmini)';
     } else {
-      $('pd-price').textContent = tl(price); $('pd-price-sfx').textContent = "'den başlayan";
+      $('pd-price').textContent = tl(price); $('pd-price-sfx').textContent = sfx(p);
     }
     $('pd-size-note').textContent = note;
-    const lines = ['Merhaba, SPECİO 3D sitesinden yazıyorum.', 'Ürün: ' + p.name];
-    if (color) lines.push('Renk: ' + COLORS[color][0]);
     const t = $('pd-text').value.trim();
-    if (p.custom && t) lines.push('Yazı: ' + t);
-    if (p.type === 'alan') lines.push('Ölçü: ' + $('pd-w').value + ' × ' + $('pd-h').value + ' mm (sitedeki fiyat: ' + tl(price) + ')');
-    else lines.push('Sitedeki fiyat: ' + tl(price) + "'den başlayan");
+    const pv = $('pd-pv');
+    pv.hidden = !(p.isimOnizleme && t);
+    $('pd-pv-t').textContent = t;
+    if (color) { const k = COLORS.get(color).kod; pv.style.background = k; pv.style.setProperty('--pv-ink', ink(k)); }
+    const lines = ['Merhaba, SPECİO 3D sitesinden yazıyorum.', 'Ürün: ' + p.ad];
+    if (color) lines.push('Renk: ' + COLORS.get(color).ad);
+    if ((p.kisiyeOzel || p.isimOnizleme) && t) lines.push('Yazı: ' + t);
+    if (p.fiyatTuru === 'boyut') lines.push('Ölçü: ' + w + ' × ' + h + ' mm (sitedeki tahmini fiyat: ' + tl(price) + ')');
+    else lines.push('Sitedeki fiyat: ' + tl(price) + sfx(p));
     $('pd-order').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
   };
   const setImg = (src, alt) => { $('pd-img').src = src; $('pd-img').alt = alt; };
   const open = id => {
     cur = P.find(p => p.id === id); if (!cur) return;
-    const p = cur; color = p.colors[0];
-    $('pd-cat').textContent = CATS[p.cat];
-    $('pd-title').textContent = p.name;
-    $('pd-desc').textContent = p.desc;
-    setImg(img(p.id), p.name);
-    const th = $('pd-thumbs'); th.innerHTML = '';
-    if (HAS_LINEUP.has(p.id)) {
-      [[img(p.id), p.name], [img(p.id, '-renkler'), p.name + ' renk seçenekleri']].forEach(([src, alt], i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0));
-        b.setAttribute('aria-label', i ? 'Renk seçeneklerini göster' : 'Ürün görselini göster');
-        b.innerHTML = `<img src="${src}" alt="">`;
+    const p = cur; color = p.renkler[0] || null;
+    $('pd-cat').textContent = CATS.get(p.kategori);
+    $('pd-title').textContent = p.ad;
+    $('pd-desc').textContent = str(p.aciklama);
+    setImg(p.gorsel, p.ad);
+    const th = $('pd-thumbs'); th.textContent = '';
+    if (p.ekGorseller.length) {
+      [[p.gorsel, p.ad], ...p.ekGorseller.map(g => [g, p.ad + ' renk seçenekleri'])].forEach(([src, alt], i) => {
+        const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0));
+        b.setAttribute('aria-label', i ? 'Diğer görseli göster' : 'Ürün görselini göster');
+        const im = document.createElement('img'); im.src = src; im.alt = ''; b.append(im);
         b.onclick = () => { setImg(src, alt); th.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); };
-        th.appendChild(b);
+        th.append(b);
       });
     }
-    const sw = $('pd-colors'); sw.innerHTML = '';
-    p.colors.forEach(c => {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
-      b.setAttribute('aria-checked', String(c === color)); b.setAttribute('aria-label', COLORS[c][0]);
-      b.style.background = COLORS[c][1];
-      b.onclick = () => { color = c; sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === b))); $('pd-color-name').textContent = COLORS[c][0]; update(); };
-      sw.appendChild(b);
+    const sw = $('pd-colors'); sw.textContent = '';
+    p.renkler.forEach(c => {
+      const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(c === color)); b.setAttribute('aria-label', COLORS.get(c).ad);
+      b.style.background = COLORS.get(c).kod;
+      b.onclick = () => { color = c; sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === b))); $('pd-color-name').textContent = COLORS.get(c).ad; update(); };
+      sw.append(b);
     });
-    $('pd-color-name').textContent = COLORS[color][0];
-    $('pd-text-f').hidden = !p.custom; $('pd-text').value = '';
-    $('pd-size-f').hidden = p.type !== 'alan';
+    $('pd-colors-f').hidden = !p.renkler.length;
+    $('pd-color-name').textContent = color ? COLORS.get(color).ad : '';
+    $('pd-text-f').hidden = !(p.kisiyeOzel || p.isimOnizleme); $('pd-text').value = '';
+    $('pd-size-f').hidden = p.fiyatTuru !== 'boyut';
+    if (p.fiyatTuru === 'boyut') {
+      const { lo, hi } = sizeOf(p);
+      ['pd-w', 'pd-h'].forEach((id, i) => { const f = $(id); f.min = lo; f.max = hi; f.value = clamp(i ? 150 : 400, lo, hi); });
+    }
     update();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   };
