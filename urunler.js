@@ -1,7 +1,7 @@
 /* SPECİO 3D ürün listesi. Bu dosyayı elle değil, yonetim/panel.html ile düzenle. */
 window.SPECIO_URUNLER = {
   "surum": 1,
-  "guncelleme": "2026-11-30T03:00:48.538Z",
+  "guncelleme": "2026-12-04T16:10:02.441Z",
   "kategoriler": [
     {
       "id": "isletme",
@@ -95,7 +95,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "boyut",
       "fiyat": 300,
@@ -126,7 +127,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 100
@@ -149,7 +151,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 300
@@ -172,7 +175,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 200
@@ -195,7 +199,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 350
@@ -218,7 +223,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 80
@@ -241,7 +247,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 120
@@ -290,7 +297,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 100
@@ -315,7 +323,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 80
@@ -338,7 +347,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "net",
       "fiyat": 200
@@ -363,7 +373,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 100
@@ -407,7 +418,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 100
@@ -432,7 +444,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 130
@@ -457,7 +470,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 90
@@ -482,7 +496,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 120
@@ -505,7 +520,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 110
@@ -530,7 +546,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 90
@@ -555,7 +572,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 120
@@ -580,7 +598,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 70
@@ -603,7 +622,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 50
@@ -626,7 +646,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 250
@@ -668,7 +689,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 250
@@ -691,7 +713,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 350
@@ -712,7 +735,8 @@ window.SPECIO_URUNLER = {
         "beyaz",
         "pembe",
         "turkuaz",
-        "gri"
+        "gri",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 300
@@ -735,7 +759,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 150
@@ -758,7 +783,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 400
@@ -781,7 +807,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 180
@@ -802,7 +829,8 @@ window.SPECIO_URUNLER = {
         "beyaz",
         "pembe",
         "turkuaz",
-        "gri"
+        "gri",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 350
@@ -825,7 +853,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 500
@@ -848,7 +877,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 180
@@ -871,7 +901,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 150
@@ -894,7 +925,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 220
@@ -915,7 +947,8 @@ window.SPECIO_URUNLER = {
         "siyah",
         "beyaz",
         "gri",
-        "lacivert"
+        "lacivert",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 450
@@ -938,7 +971,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 100
@@ -961,7 +995,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 250
@@ -984,7 +1019,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 150
@@ -1007,7 +1043,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 150
@@ -1030,7 +1067,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 200
@@ -1051,7 +1089,8 @@ window.SPECIO_URUNLER = {
         "siyah",
         "beyaz",
         "gri",
-        "lacivert"
+        "lacivert",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 600
@@ -1074,7 +1113,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 200
@@ -1097,7 +1137,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 100
@@ -1120,7 +1161,8 @@ window.SPECIO_URUNLER = {
         "gri",
         "lacivert",
         "pembe",
-        "turkuaz"
+        "turkuaz",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 80
@@ -1141,10 +1183,64 @@ window.SPECIO_URUNLER = {
         "siyah",
         "beyaz",
         "gri",
-        "lacivert"
+        "lacivert",
+        "seffaf"
       ],
       "fiyatTuru": "baslayan",
       "fiyat": 550
+    },
+    {
+      "id": "hello-kitty-stres-oyuncagi",
+      "ad": "Hello Kitty Stres Oyuncağı",
+      "kategori": "hediye",
+      "aciklama": "",
+      "gorsel": "gorseller/hello-kitty-stres-oyuncagi-2.webp",
+      "ekGorseller": [
+        "gorseller/hello-kitty-stres-oyuncagi-ek.webp",
+        "gorseller/hello-kitty-stres-oyuncagi-ek-2.webp"
+      ],
+      "sira": 47,
+      "gorunur": true,
+      "oneCikan": true,
+      "kisiyeOzel": false,
+      "isimOnizleme": false,
+      "renkler": [
+        "siyah",
+        "beyaz",
+        "gri",
+        "lacivert",
+        "pembe",
+        "turkuaz",
+        "seffaf"
+      ],
+      "fiyatTuru": "net",
+      "fiyat": 150
+    },
+    {
+      "id": "ozel-gunler-yildiz-haritasi",
+      "ad": "ÖZEL GÜNLER YILDIZ HARİTASI",
+      "kategori": "hediye",
+      "aciklama": "",
+      "gorsel": "gorseller/ozel-gunler-yildiz-haritasi.webp",
+      "ekGorseller": [
+        "gorseller/ozel-gunler-yildiz-haritasi-ek.webp"
+      ],
+      "sira": 48,
+      "gorunur": true,
+      "oneCikan": true,
+      "kisiyeOzel": false,
+      "isimOnizleme": false,
+      "renkler": [
+        "siyah",
+        "beyaz",
+        "gri",
+        "lacivert",
+        "pembe",
+        "turkuaz",
+        "seffaf"
+      ],
+      "fiyatTuru": "net",
+      "fiyat": 320
     }
   ]
 };
