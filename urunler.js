@@ -1,7 +1,7 @@
 /* SPECİO 3D ürün listesi. Bu dosyayı elle değil, yonetim/panel.html ile düzenle. */
 window.SPECIO_URUNLER = {
   "surum": 1,
-  "guncelleme": "2026-12-04T16:10:02.441Z",
+  "guncelleme": "2026-12-09T09:59:19.295Z",
   "kategoriler": [
     {
       "id": "isletme",
@@ -612,7 +612,7 @@ window.SPECIO_URUNLER = {
       "gorsel": "gorseller/ejderha-cakmaklik.webp",
       "ekGorseller": [],
       "sira": 22,
-      "gorunur": true,
+      "gorunur": false,
       "oneCikan": false,
       "kisiyeOzel": false,
       "isimOnizleme": false,
